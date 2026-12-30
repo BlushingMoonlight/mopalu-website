@@ -1,5 +1,5 @@
 // Os testes de tela. Nos dois navegadores, nos 8 idiomas e em 7 larguras: nada sobra para o lado, nada cortado, botão em uma linha só, alvo de toque de 44 px,
-// texto que se lê e nenhum pedido para fora. Depois, uma vez por navegador, o que se mexe. Uso: node testes/telas.mjs   (SO=chromium ou SO=webkit para um só)
+// texto que se lê e nenhum pedido para fora. Depois, uma vez por navegador, o que se mexe. Uso: node testes/telas.mjs   (SO=chromium ou SO=webkit para um só; CASO="parte do nome" para um caso)
 import assert from 'node:assert/strict';
 import * as pw from 'playwright';
 import {montar, LINGUAS} from '../scripts/montar.mjs';
@@ -38,13 +38,13 @@ for (const motor of ['chromium', 'webkit']) {
   if (process.env.SO && process.env.SO !== motor) continue;
   const nav = await pw[motor].launch(motor === 'chromium' ? {args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']} : {}), t0 = Date.now(), nova = async (op = {}) => { const ctx = await nav.newContext({viewport: {width: 390, height: 844}, locale: 'en-US', ...op}), pg = await ctx.newPage(), erros = []; pg.on('pageerror', e => erros.push(e.message)); pg.on('console', m => m.type() === 'error' && erros.push(m.text())); pg.on('request', r => { if (!r.url().startsWith(s.url) && !/^(data|blob):/.test(r.url())) erros.push(`pediu algo de fora: ${r.url()}`); }); if (op.foto) await pg.addInitScript(() => { window.__foto = 1; }); /* o navegador de teste desenha sem placa de vídeo: sem isto, cairia para as fixas */ if (!op.com3d) await pg.route('**/assets/cenas.js*', r => r.fulfill({contentType: 'text/javascript', body: ''})); return {ctx, pg, erros}; };
   // 1. As medidas, nos 8 idiomas
-  for (const [id, lang] of LINGUAS) {
+  for (const [id, lang] of process.env.CASO ? [] : LINGUAS) {
     const {ctx, pg, erros} = await nova({locale: lang}); await pg.goto(s.url + (id === 'en' ? '' : `${id}/`)); await pg.evaluate(() => document.fonts.ready);
     for (const w of LARGURAS) { await pg.setViewportSize({width: w, height: w < 700 ? 780 : 800}); await rola(pg); await pg.evaluate(() => scrollTo(0, innerHeight * 3)); await pg.waitForTimeout(260); for (const m of await pg.evaluate(medir)) falha(`${motor} ${id} ${w}`, m); }
     for (const e of new Set(erros)) falha(`${motor} ${id}`, e); await ctx.close();
   }
   // 2. O que se mexe
-  const caso = async (nome, f, op) => { const x = await nova(op); try { await f(x); assert.deepEqual(x.erros, []); console.log(`ok ${motor}: ${nome}`); } catch (e) { falha(`${motor}: ${nome}`, e.message.slice(0, 600)); } await x.ctx.close(); };
+  const caso = async (nome, f, op) => { if (process.env.CASO && !nome.includes(process.env.CASO)) return; const x = await nova(op); try { await f(x); assert.deepEqual(x.erros, []); console.log(`ok ${motor}: ${nome}`); } catch (e) { falha(`${motor}: ${nome}`, e.message.slice(0, 600)); } await x.ctx.close(); };
   await caso('o provador troca a forma, a cor e o chapéu', async ({pg}) => {
     await pg.goto(s.url); await pg.locator('.formas').scrollIntoViewIfNeeded(); await pg.waitForSelector('.parede canvas'); const v = () => pg.evaluate(() => document.querySelector('#bicho').toDataURL()); await pg.waitForTimeout(500); await pg.click('#pausa'); let a = await v();
     for (const q of ['[data-forma="1"]', '[name=cor][value="4"]', '[name=chapeu][value="2"]']) { await pg.locator(q).click(); await pg.waitForTimeout(250); const b = await v(); assert.notEqual(a, b, q); a = b; }
@@ -61,7 +61,7 @@ for (const motor of ['chromium', 'webkit']) {
     const b = await pg.context().browser().newContext({viewport: {width: 390, height: 844}, userAgent: 'Mozilla/5.0 (Linux; Android 16; Aparelho) AppleWebKit/537.36 Chrome/150.0 Mobile Safari/537.36', hasTouch: true, isMobile: motor === 'chromium'}), p = await b.newPage(); await p.goto(s.url + 'pt/'); assert.ok(await p.$$eval('.vai-apk,#apk', l => l.every(a => a.href.endsWith('.apk') && a.hasAttribute('download')))); assert.ok(!await p.locator('.sem-android').isVisible()); await b.close();
   });
   await caso('rolando, a barra cobre inteiro o que passa por baixo dela', async ({pg}) => {
-    await pg.goto(s.url + 'pt/'); const alto = await pg.evaluate(() => document.body.scrollHeight); for (let y = 40; y < alto; y += 630) { await pg.evaluate(y => scrollTo(0, y), y); await pg.waitForTimeout(60); assert.deepEqual(await pg.evaluate(() => [.02, .3, .5, .7, .98].flatMap(k => [4, 33, 58].map(q => document.elementFromPoint(innerWidth * k, q))).filter(e => !e?.closest('#barra')).length), 0, `em ${y}`); }
+    await pg.goto(s.url + 'pt/'); const alto = await pg.evaluate(() => document.body.scrollHeight); for (let y = 40; y < alto; y += 630) { await pg.evaluate(y => scrollTo(0, y), y); await pg.waitForFunction(() => document.documentElement.classList.contains('rolou'), null, {timeout: 3000}); await pg.waitForTimeout(60); assert.deepEqual(await pg.evaluate(() => [.02, .3, .5, .7, .98].flatMap(k => [4, 33, 58].map(q => document.elementFromPoint(innerWidth * k, q))).filter(e => !e?.closest('#barra')).length), 0, `em ${y}`); }
     await pg.waitForTimeout(250); assert.equal(await pg.evaluate(() => getComputedStyle(document.querySelector('#barra'), '::before').opacity), '1');
   }, {viewport: {width: 834, height: 1194}});
   await caso('sem JavaScript, a página fica inteira', async ({pg}) => {
