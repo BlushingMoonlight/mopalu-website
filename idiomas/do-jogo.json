@@ -1,0 +1,1656 @@
+{
+ "ordem": [
+  {
+   "id": "momo",
+   "n": "Momo"
+  },
+  {
+   "id": "pepe",
+   "n": "Pepe"
+  },
+  {
+   "id": "lulu",
+   "n": "Lulu"
+  },
+  {
+   "id": "otis",
+   "n": "Otis"
+  },
+  {
+   "id": "nana",
+   "n": "Nana"
+  },
+  {
+   "id": "kofi",
+   "n": "Kofi"
+  },
+  {
+   "id": "ines",
+   "n": "Ines"
+  },
+  {
+   "id": "nico",
+   "n": "Nico"
+  },
+  {
+   "id": "yuna",
+   "n": "Yuna"
+  },
+  {
+   "id": "olaf",
+   "n": "Olaf"
+  },
+  {
+   "id": "amir",
+   "n": "Amir"
+  },
+  {
+   "id": "tess",
+   "n": "Tess"
+  },
+  {
+   "id": "gigi",
+   "n": "Gigi"
+  },
+  {
+   "id": "raju",
+   "n": "Raju"
+  },
+  {
+   "id": "zuzu",
+   "n": "Zuzu"
+  },
+  {
+   "id": "tito",
+   "n": "Tito"
+  },
+  {
+   "id": "bia",
+   "n": "Bia"
+  },
+  {
+   "id": "leo",
+   "n": "Leo"
+  },
+  {
+   "id": "mara",
+   "n": "Mara"
+  },
+  {
+   "id": "dino",
+   "n": "Dino"
+  },
+  {
+   "id": "kai",
+   "n": "Kai"
+  },
+  {
+   "id": "lola",
+   "n": "Lola"
+  },
+  {
+   "id": "pema",
+   "n": "Pema"
+  },
+  {
+   "id": "urs",
+   "n": "Urs"
+  },
+  {
+   "id": "inti",
+   "n": "Inti"
+  },
+  {
+   "id": "suri",
+   "n": "Suri"
+  },
+  {
+   "id": "alma",
+   "n": "Alma"
+  },
+  {
+   "id": "bento",
+   "n": "Bento"
+  },
+  {
+   "id": "rosana",
+   "n": "Rosana"
+  },
+  {
+   "id": "iara",
+   "n": "Iara"
+  },
+  {
+   "id": "jonas",
+   "n": "Jonas"
+  },
+  {
+   "id": "dora",
+   "n": "Dora"
+  },
+  {
+   "id": "tome",
+   "n": "Tomé"
+  },
+  {
+   "id": "zeca",
+   "n": "Zeca"
+  },
+  {
+   "id": "nilo",
+   "n": "Nilo"
+  },
+  {
+   "id": "lume",
+   "n": "Lume"
+  },
+  {
+   "id": "mei",
+   "n": "Mei"
+  },
+  {
+   "id": "noa",
+   "n": "Noa"
+  },
+  {
+   "id": "brasa",
+   "n": "Brasa"
+  },
+  {
+   "id": "hana",
+   "n": "Hana"
+  },
+  {
+   "id": "siku",
+   "n": "Siku"
+  },
+  {
+   "id": "barto",
+   "n": "Bartô"
+  },
+  {
+   "id": "noor",
+   "n": "Noor"
+  },
+  {
+   "id": "tilda",
+   "n": "Tilda"
+  },
+  {
+   "id": "aldo",
+   "n": "Aldo"
+  }
+ ],
+ "en": {
+  "falas": [
+   "I collect rain sounds. I have eleven.",
+   "I learned to play by banging pots!",
+   "My favorite is called Tuesday.",
+   "The cave breathes. Very slowly, at night.",
+   "If there's music, I'm there!",
+   "I only lost one race. To the wind.",
+   "Each card smells of where it came from.",
+   "Deep down, I just like chatting.",
+   "I made a dress for the moon.",
+   "My biggest fish was boat-sized. Almost.",
+   "A tree is a very slow clock.",
+   "I see more critters when I walk slowly.",
+   "I burned three cakes today. They were great.",
+   "I've counted forty-seven kinds of cloud.",
+   "I'm the fastest on the street! Almost.",
+   "I practice puddle jumping.",
+   "Sit here, I'll tell you a story.",
+   "I sleep by day. Night is more polite.",
+   "When I dive deep, I hear one long note.",
+   "My board has a name: Lady Foam.",
+   "My castle lasted until the tide.",
+   "Ice cream in the morning counts too!",
+   "The air up there tastes like stars.",
+   "My grandpa built the cable car with three screws missing.",
+   "The most stubborn one is called Patience.",
+   "I stay in until my fingers wrinkle.",
+   "Every found thing holds a piece of a story.",
+   "Good iron sings when you strike it.",
+   "My scarecrow always wakes up facing another way.",
+   "The frogs rehearse when night falls.",
+   "The sea returns everything, but slowly.",
+   "Don't step on the bones. They have a sense of humor, but not that much.",
+   "I guard the door. From what? Nobody told me.",
+   "There's a house that vanishes. I saw it! Almost.",
+   "Shhh… the books are sleeping.",
+   "You smell like sunshine!",
+   "Tea needs three minutes. A chat takes as long as it likes.",
+   "The clock stopped here because of the heat.",
+   "The volcano rumbles, but it's just sleepy.",
+   "I plant one color a week.",
+   "It's warm inside the igloo. Hard to believe, right?",
+   "I used to be a pirate. Now I'm retired and a gardener.",
+   "You can see far today. Really far.",
+   "Shhh… speak softly. Someone is asleep nearby.",
+   "I paint this water every day. It never holds the same pose."
+  ],
+  "lendas": [
+   "The whale of Mirror Lake",
+   "The whispering oak",
+   "The flower that waits",
+   "The Nameless Captain's treasure",
+   "The sleeping giant",
+   "The bottomless well",
+   "The vanishing house",
+   "The river monster",
+   "The walking scarecrow",
+   "The king of the marsh",
+   "The city underground",
+   "The Forgotten King",
+   "The gate that listens",
+   "The totem that changes faces",
+   "The volcano's snore",
+   "The queen bee of colors",
+   "The white giant",
+   "The map parrot"
+  ],
+  "prontas": [
+   "Hi!",
+   "Shall we go fishing?",
+   "Shall we be friends?",
+   "I love your outfit!",
+   "Come with me!",
+   "I found a treasure!"
+  ],
+  "festas": [
+   [
+    "gh",
+    "Independence Day",
+    "In Ghana, schools parade in the national colors."
+   ],
+   [
+    "es",
+    "Day of Books and Roses",
+    "In Catalonia, people swap a book for a rose."
+   ],
+   [
+    "th",
+    "Songkran",
+    "In Thailand, the new year starts with a water fight."
+   ],
+   [
+    "nl",
+    "King's Day",
+    "In the Netherlands, everything turns orange, even the boats."
+   ],
+   [
+    "fi",
+    "Vappu",
+    "In Finland, spring arrives with picnics and streamers."
+   ],
+   [
+    "no",
+    "17th of May",
+    "In Norway, children parade all day with little flags."
+   ],
+   [
+    "it",
+    "Republic Day",
+    "In Italy, planes paint the sky in three colors."
+   ],
+   [
+    "pt",
+    "Portugal Day",
+    "Portugal celebrates with music and the poems of Camões."
+   ],
+   [
+    "br",
+    "June festival",
+    "In Brazil there are bonfires, corn, square dances and bunting."
+   ],
+   [
+    "fr",
+    "Music Day",
+    "In France, any corner becomes a stage."
+   ],
+   [
+    "pe",
+    "Inti Raymi",
+    "In Peru, the Sun festival opens the Inca new year."
+   ],
+   [
+    "ca",
+    "Canada Day",
+    "In Canada, pancakes in the morning and fireworks at night."
+   ],
+   [
+    "us",
+    "4th of July",
+    "In the United States: barbecue, parades and fireworks."
+   ],
+   [
+    "in",
+    "Independence Day",
+    "In India, the sky fills with kites."
+   ],
+   [
+    "cl",
+    "Fiestas Patrias",
+    "In Chile, everyone dances the cueca, handkerchief in hand."
+   ],
+   [
+    "za",
+    "Heritage Day",
+    "In South Africa, people wear and cook what's from their culture."
+   ],
+   [
+    "de",
+    "Unity Day",
+    "Germany celebrates the day it became one again."
+   ],
+   [
+    "kr",
+    "Hangul Day",
+    "Korea throws a party for its own alphabet."
+   ],
+   [
+    "mx",
+    "Day of the Dead",
+    "In Mexico, flowers and sweets welcome those who are gone."
+   ],
+   [
+    "pl",
+    "Independence Day",
+    "In Poland, it calls for filled croissants and flags in windows."
+   ],
+   [
+    "jp",
+    "Setsubun",
+    "In Japan, beans are thrown out the door to chase bad luck."
+   ]
+  ]
+ },
+ "pt": {
+  "falas": [
+   "Coleciono sons de chuva. Tenho onze.",
+   "Aprendi a tocar batendo em panelas!",
+   "A minha preferida se chama Terça-feira.",
+   "A caverna respira. Bem devagar, à noite.",
+   "Se tiver música, eu estou lá!",
+   "Perdi só uma corrida. Para o vento.",
+   "Todo cartão tem cheiro do lugar de onde veio.",
+   "No fundo, eu só gosto de conversar.",
+   "Fiz um vestido para a lua.",
+   "Meu maior peixe tinha o tamanho de um barco. Quase.",
+   "Uma árvore é um relógio bem lento.",
+   "Vejo mais bichos quando ando devagar.",
+   "Queimei três bolos hoje. Foram ótimos.",
+   "Já contei quarenta e sete tipos de nuvem.",
+   "Eu sou a mais rápida da rua! Quase.",
+   "Treino pular poça.",
+   "Sente aqui, vou contar uma história.",
+   "Durmo de dia. A noite é mais educada.",
+   "Quando mergulho fundo, escuto uma nota comprida.",
+   "Minha prancha tem nome: Dona Espuma.",
+   "Meu castelo durou até a maré.",
+   "Sorvete de manhã também vale!",
+   "O ar de lá em cima tem gosto de estrela.",
+   "Meu avô fez o teleférico com três parafusos a menos.",
+   "A mais teimosa se chama Paciência.",
+   "Fico até os dedos enrugarem.",
+   "Cada coisa achada guarda um pedaço de história.",
+   "Ferro bom canta quando a gente bate.",
+   "Meu espantalho amanhece sempre virado para outro lado.",
+   "Os sapos ensaiam quando a noite cai.",
+   "O mar devolve tudo, mas demora.",
+   "Não pise nos ossos. Eles têm bom humor, mas nem tanto.",
+   "Eu guardo a porta. Do quê, ninguém me contou.",
+   "Tem uma casa que some. Eu vi! Quase.",
+   "Shhh… os livros estão dormindo.",
+   "Você tem cheiro de sol!",
+   "O chá precisa de três minutos. A conversa, do tempo que quiser.",
+   "Aqui o relógio parou de tanto calor.",
+   "O vulcão ronca, mas é sono.",
+   "Eu planto uma cor por semana.",
+   "Dentro do iglu é quentinho. Parece mentira, né?",
+   "Eu era pirata. Hoje sou aposentado e jardineiro.",
+   "Hoje dá para ver longe. Longe mesmo.",
+   "Shhh… fale baixinho. Tem gente dormindo aqui perto.",
+   "Pinto esta água todo dia. Ela nunca repete a pose."
+  ],
+  "lendas": [
+   "A baleia do Lago Espelho",
+   "O carvalho que sussurra",
+   "A flor que espera",
+   "O tesouro do Capitão Sem Nome",
+   "O gigante que dorme",
+   "O poço sem fundo",
+   "A casa que some",
+   "O monstro do rio",
+   "O espantalho que anda",
+   "O rei do pântano",
+   "A cidade debaixo da terra",
+   "O Rei Esquecido",
+   "O portal que escuta",
+   "O totem que muda de cara",
+   "O ronco do vulcão",
+   "A abelha rainha das cores",
+   "O gigante branco",
+   "O papagaio do mapa"
+  ],
+  "prontas": [
+   "Oi!",
+   "Vamos pescar?",
+   "Vamos ser amigos?",
+   "Adorei a sua roupa!",
+   "Vem comigo!",
+   "Achei um tesouro!"
+  ],
+  "festas": [
+   [
+    "gh",
+    "Dia da Independência",
+    "Em Gana, as escolas desfilam com as cores do país."
+   ],
+   [
+    "es",
+    "Dia do Livro e da Rosa",
+    "Na Catalunha, as pessoas trocam um livro por uma rosa."
+   ],
+   [
+    "th",
+    "Songkran",
+    "Na Tailândia, o ano novo começa com uma guerra de água."
+   ],
+   [
+    "nl",
+    "Dia do Rei",
+    "Nos Países Baixos, tudo fica laranja, até os barcos."
+   ],
+   [
+    "fi",
+    "Vappu",
+    "Na Finlândia, a primavera chega com piquenique e serpentina."
+   ],
+   [
+    "no",
+    "17 de Maio",
+    "Na Noruega, as crianças desfilam o dia inteiro com bandeirinhas."
+   ],
+   [
+    "it",
+    "Festa da República",
+    "Na Itália, aviões pintam o céu com as três cores."
+   ],
+   [
+    "pt",
+    "Dia de Portugal",
+    "Portugal comemora com música e com os poemas de Camões."
+   ],
+   [
+    "br",
+    "Festa junina",
+    "No Brasil tem fogueira, milho, quadrilha e bandeirinhas."
+   ],
+   [
+    "fr",
+    "Festa da Música",
+    "Na França, qualquer esquina vira palco."
+   ],
+   [
+    "pe",
+    "Inti Raymi",
+    "No Peru, a festa do Sol abre o ano novo dos incas."
+   ],
+   [
+    "ca",
+    "Dia do Canadá",
+    "No Canadá, panquecas de manhã e fogos à noite."
+   ],
+   [
+    "us",
+    "4 de Julho",
+    "Nos Estados Unidos, churrasco, desfile e fogos."
+   ],
+   [
+    "in",
+    "Dia da Independência",
+    "Na Índia, o céu se enche de pipas."
+   ],
+   [
+    "cl",
+    "Fiestas Patrias",
+    "No Chile, todos dançam cueca de lenço na mão."
+   ],
+   [
+    "za",
+    "Dia da Herança",
+    "Na África do Sul, cada um veste e cozinha o que é do seu povo."
+   ],
+   [
+    "de",
+    "Dia da Unidade",
+    "A Alemanha festeja o dia em que voltou a ser uma só."
+   ],
+   [
+    "kr",
+    "Dia do Hangul",
+    "A Coreia faz festa para o próprio alfabeto."
+   ],
+   [
+    "mx",
+    "Dia dos Mortos",
+    "No México, flores e doces recebem quem já partiu."
+   ],
+   [
+    "pl",
+    "Dia da Independência",
+    "Na Polônia, o dia pede croissant recheado e bandeira na janela."
+   ],
+   [
+    "jp",
+    "Setsubun",
+    "No Japão, jogam feijão pela porta para o azar ir embora."
+   ]
+  ]
+ },
+ "es": {
+  "falas": [
+   "Colecciono sonidos de lluvia. Tengo once.",
+   "¡Aprendí a tocar golpeando ollas!",
+   "Mi favorita se llama Martes.",
+   "La cueva respira. Muy despacio, de noche.",
+   "Si hay música, ¡allí estoy!",
+   "Solo perdí una carrera. Contra el viento.",
+   "Cada postal huele al lugar de donde vino.",
+   "En el fondo, solo me gusta charlar.",
+   "Le hice un vestido a la luna.",
+   "Mi mayor pez era como un barco. Casi.",
+   "Un árbol es un reloj muy lento.",
+   "Veo más bichos cuando ando despacio.",
+   "Hoy quemé tres pasteles. Estuvieron geniales.",
+   "Ya conté cuarenta y siete tipos de nube.",
+   "¡Soy la más rápida de la calle! Casi.",
+   "Salto charcos.",
+   "Siéntate, te contaré una historia.",
+   "Duermo de día. La noche es más educada.",
+   "Cuando buceo hondo, oigo una nota larga.",
+   "Mi tabla tiene nombre: Doña Espuma.",
+   "Mi castillo duró hasta la marea.",
+   "¡Helado por la mañana también vale!",
+   "El aire de allá arriba sabe a estrella.",
+   "Mi abuelo hizo el teleférico con tres tornillos de menos.",
+   "La más terca se llama Paciencia.",
+   "Salgo cuando se arrugan los dedos.",
+   "Cada cosa hallada guarda un trocito de historia.",
+   "El buen hierro canta cuando lo golpeas.",
+   "Mi espantapájaros siempre amanece mirando a otro lado.",
+   "Las ranas ensayan cuando cae la noche.",
+   "El mar lo devuelve todo, pero tarda.",
+   "No pises los huesos. Tienen buen humor, pero no tanto.",
+   "Yo guardo la puerta. De qué, nadie me lo dijo.",
+   "Hay una casa que desaparece. ¡La vi! Casi.",
+   "Shhh… los libros están durmiendo.",
+   "¡Hueles a sol!",
+   "El té necesita tres minutos. La charla, el tiempo que quiera.",
+   "Aquí el reloj se paró de tanto calor.",
+   "El volcán ronca, pero es sueño.",
+   "Planto un color por semana.",
+   "Dentro del iglú hace calorcito. Parece mentira, ¿no?",
+   "Yo era pirata. Hoy soy jubilado y jardinero.",
+   "Hoy se ve lejos. Lejos de verdad.",
+   "Shhh… habla bajito. Hay alguien durmiendo aquí cerca.",
+   "Pinto esta agua cada día. Nunca repite la pose."
+  ],
+  "lendas": [
+   "La ballena del Lago Espejo",
+   "El roble que susurra",
+   "La flor que espera",
+   "El tesoro del Capitán Sin Nombre",
+   "El gigante que duerme",
+   "El pozo sin fondo",
+   "La casa que desaparece",
+   "El monstruo del río",
+   "El espantapájaros que anda",
+   "El rey del pantano",
+   "La ciudad bajo tierra",
+   "El Rey Olvidado",
+   "El portal que escucha",
+   "El tótem que cambia de cara",
+   "El ronquido del volcán",
+   "La abeja reina de los colores",
+   "El gigante blanco",
+   "El loro del mapa"
+  ],
+  "prontas": [
+   "¡Hola!",
+   "¿Vamos a pescar?",
+   "¿Somos amigos?",
+   "¡Me encanta tu ropa!",
+   "¡Ven conmigo!",
+   "¡Encontré un tesoro!"
+  ],
+  "festas": [
+   [
+    "gh",
+    "Día de la Independencia",
+    "En Ghana, las escuelas desfilan con los colores del país."
+   ],
+   [
+    "es",
+    "Día del Libro y la Rosa",
+    "En Cataluña, la gente cambia un libro por una rosa."
+   ],
+   [
+    "th",
+    "Songkran",
+    "En Tailandia, el año nuevo empieza con una guerra de agua."
+   ],
+   [
+    "nl",
+    "Día del Rey",
+    "En los Países Bajos, todo se vuelve naranja, hasta los barcos."
+   ],
+   [
+    "fi",
+    "Vappu",
+    "En Finlandia, la primavera llega con pícnic y serpentinas."
+   ],
+   [
+    "no",
+    "17 de Mayo",
+    "En Noruega, los niños desfilan todo el día con banderitas."
+   ],
+   [
+    "it",
+    "Fiesta de la República",
+    "En Italia, aviones pintan el cielo con los tres colores."
+   ],
+   [
+    "pt",
+    "Día de Portugal",
+    "Portugal celebra con música y los poemas de Camões."
+   ],
+   [
+    "br",
+    "Fiesta de junio",
+    "En Brasil hay hogueras, maíz, bailes y banderitas."
+   ],
+   [
+    "fr",
+    "Fiesta de la Música",
+    "En Francia, cualquier esquina se vuelve escenario."
+   ],
+   [
+    "pe",
+    "Inti Raymi",
+    "En Perú, la fiesta del Sol abre el año nuevo inca."
+   ],
+   [
+    "ca",
+    "Día de Canadá",
+    "En Canadá, tortitas por la mañana y fuegos por la noche."
+   ],
+   [
+    "us",
+    "4 de Julio",
+    "En Estados Unidos, barbacoa, desfile y fuegos."
+   ],
+   [
+    "in",
+    "Día de la Independencia",
+    "En la India, el cielo se llena de cometas."
+   ],
+   [
+    "cl",
+    "Fiestas Patrias",
+    "En Chile, todos bailan cueca con un pañuelo en la mano."
+   ],
+   [
+    "za",
+    "Día del Patrimonio",
+    "En Sudáfrica, cada uno viste y cocina lo de su pueblo."
+   ],
+   [
+    "de",
+    "Día de la Unidad",
+    "Alemania celebra el día en que volvió a ser una."
+   ],
+   [
+    "kr",
+    "Día del Hangul",
+    "Corea hace una fiesta para su propio alfabeto."
+   ],
+   [
+    "mx",
+    "Día de Muertos",
+    "En México, flores y dulces reciben a quienes ya partieron."
+   ],
+   [
+    "pl",
+    "Día de la Independencia",
+    "En Polonia, el día pide cruasán relleno y bandera en la ventana."
+   ],
+   [
+    "jp",
+    "Setsubun",
+    "En Japón, tiran frijoles por la puerta para echar la mala suerte."
+   ]
+  ]
+ },
+ "fr": {
+  "falas": [
+   "Je collectionne les bruits de pluie : onze.",
+   "J'ai appris en tapant sur des casseroles !",
+   "Ma préférée s'appelle Mardi.",
+   "La grotte respire. Tout doucement, la nuit.",
+   "S'il y a de la musique, j'y suis !",
+   "J'ai perdu une seule course. Contre le vent.",
+   "Chaque carte sent le lieu d'où elle vient.",
+   "Au fond, j'aime juste discuter.",
+   "J'ai fait une robe pour la lune.",
+   "Mon plus gros : la taille d'un bateau. Presque.",
+   "Un arbre, c'est une horloge très lente.",
+   "Lentement, on voit plus de bêtes.",
+   "J'ai brûlé trois gâteaux. Un régal.",
+   "J'ai déjà compté quarante-sept sortes de nuages.",
+   "Je suis la plus rapide de la rue ! Presque.",
+   "Je saute dans les flaques.",
+   "Assieds-toi, je vais te raconter.",
+   "Je dors le jour. La nuit est plus polie.",
+   "Quand je plonge loin, j'entends une longue note.",
+   "Ma planche a un nom : Dame Écume.",
+   "Mon château a tenu jusqu'à la marée.",
+   "Une glace le matin, ça va aussi !",
+   "Là-haut, l'air a un goût d'étoile.",
+   "Mon grand-père a fait le téléphérique avec trois vis en moins.",
+   "La plus têtue s'appelle Patience.",
+   "J'y reste jusqu'aux doigts fripés.",
+   "Chaque trouvaille garde un bout d'histoire.",
+   "Le bon fer chante quand on le frappe.",
+   "Chaque matin, mon épouvantail regarde ailleurs.",
+   "Les grenouilles répètent à la tombée de la nuit.",
+   "La mer rend tout, mais lentement.",
+   "Ne marche pas sur les os. Ils ont de l'humour, mais pas tant.",
+   "Je garde la porte. Contre quoi ? On ne m'a rien dit.",
+   "Une maison disparaît. J'ai vu ! Presque.",
+   "Chut… les livres dorment.",
+   "Tu sens le soleil !",
+   "Le thé demande trois minutes. La conversation, le temps qu'elle veut.",
+   "Ici, l'horloge s'est arrêtée à cause de la chaleur.",
+   "Le volcan gronde, mais c'est le sommeil.",
+   "Je plante une couleur par semaine.",
+   "Il fait chaud dans l'igloo. Incroyable, non ?",
+   "J'étais pirate. Aujourd'hui, je suis retraité et jardinier.",
+   "On voit loin aujourd'hui. Vraiment loin.",
+   "Chut… parle tout bas. On dort près d'ici.",
+   "Je peins cette eau chaque jour. Elle ne reprend jamais la pose."
+  ],
+  "lendas": [
+   "La baleine du Lac Miroir",
+   "Le chêne qui murmure",
+   "La fleur qui attend",
+   "Le trésor du Capitaine Sans-Nom",
+   "Le géant qui dort",
+   "Le puits sans fond",
+   "La maison qui disparaît",
+   "Le monstre de la rivière",
+   "L'épouvantail qui marche",
+   "Le roi du marais",
+   "La ville sous la terre",
+   "Le Roi Oublié",
+   "Le portique qui écoute",
+   "Le totem qui change de visage",
+   "Le ronflement du volcan",
+   "La reine des couleurs",
+   "Le géant blanc",
+   "Le perroquet à la carte"
+  ],
+  "prontas": [
+   "Coucou !",
+   "On va pêcher ?",
+   "On devient amis ?",
+   "J'adore ta tenue !",
+   "Viens avec moi !",
+   "J'ai trouvé un trésor !"
+  ],
+  "festas": [
+   [
+    "gh",
+    "Fête de l'indépendance",
+    "Au Ghana, les écoles défilent aux couleurs du pays."
+   ],
+   [
+    "es",
+    "Jour du Livre et de la Rose",
+    "En Catalogne, on échange un livre contre une rose."
+   ],
+   [
+    "th",
+    "Songkran",
+    "En Thaïlande, l'année commence par une bataille d'eau."
+   ],
+   [
+    "nl",
+    "Fête du Roi",
+    "Aux Pays-Bas, tout devient orange, même les bateaux."
+   ],
+   [
+    "fi",
+    "Vappu",
+    "En Finlande, le printemps arrive avec pique-nique et serpentins."
+   ],
+   [
+    "no",
+    "17 mai",
+    "En Norvège, les enfants défilent toute la journée avec des drapeaux."
+   ],
+   [
+    "it",
+    "Fête de la République",
+    "En Italie, des avions peignent le ciel aux trois couleurs."
+   ],
+   [
+    "pt",
+    "Fête du Portugal",
+    "Le Portugal fête avec musique et poèmes de Camões."
+   ],
+   [
+    "br",
+    "Fête de juin",
+    "Au Brésil : feu de joie, maïs, quadrille et fanions."
+   ],
+   [
+    "fr",
+    "Fête de la Musique",
+    "En France, chaque coin de rue devient une scène."
+   ],
+   [
+    "pe",
+    "Inti Raymi",
+    "Au Pérou, la fête du Soleil ouvre l'année inca."
+   ],
+   [
+    "ca",
+    "Fête du Canada",
+    "Au Canada, crêpes le matin et feux d'artifice le soir."
+   ],
+   [
+    "us",
+    "4 juillet",
+    "Aux États-Unis : barbecue, défilé et feux d'artifice."
+   ],
+   [
+    "in",
+    "Fête de l'indépendance",
+    "En Inde, le ciel se remplit de cerfs-volants."
+   ],
+   [
+    "cl",
+    "Fiestas Patrias",
+    "Au Chili, tout le monde danse la cueca, un mouchoir à la main."
+   ],
+   [
+    "za",
+    "Fête du patrimoine",
+    "En Afrique du Sud, chacun porte et cuisine ce qui vient des siens."
+   ],
+   [
+    "de",
+    "Fête de l'Unité",
+    "L'Allemagne fête le jour où elle s'est réunie."
+   ],
+   [
+    "kr",
+    "Jour du Hangeul",
+    "La Corée fait la fête à son propre alphabet."
+   ],
+   [
+    "mx",
+    "Jour des Morts",
+    "Au Mexique, fleurs et douceurs accueillent ceux qui sont partis."
+   ],
+   [
+    "pl",
+    "Fête de l'indépendance",
+    "En Pologne, on sort croissants fourrés et drapeaux aux fenêtres."
+   ],
+   [
+    "jp",
+    "Setsubun",
+    "Au Japon, on jette des haricots par la porte pour chasser la malchance."
+   ]
+  ]
+ },
+ "de": {
+  "falas": [
+   "Ich sammle Regenklänge. Hab elf.",
+   "Ich hab auf Töpfen trommeln gelernt!",
+   "Meine liebste heißt Dienstag.",
+   "Die Höhle atmet. Ganz langsam, nachts.",
+   "Wo Musik ist, bin ich!",
+   "Nur ein Rennen verlor ich. Gegen den Wind.",
+   "Jede Karte riecht nach dem Ort, von dem sie kommt.",
+   "Eigentlich plaudere ich bloß gern.",
+   "Ich nähte dem Mond ein Kleid.",
+   "Mein größter war so groß wie ein Boot. Fast.",
+   "Ein Baum ist eine sehr langsame Uhr.",
+   "Langsam sehe ich mehr Tiere.",
+   "Heute drei Kuchen verbrannt. Waren super.",
+   "Ich zählte schon 47 Wolkenarten.",
+   "Ich bin die Schnellste hier! Fast.",
+   "Ich übe Pfützenspringen.",
+   "Setz dich, ich erzähl was.",
+   "Tagsüber schlaf ich. Die Nacht ist höflicher.",
+   "Wenn ich tief tauche, hör ich einen langen Ton.",
+   "Mein Brett hat einen Namen: Frau Gischt.",
+   "Meine Burg hielt bis zur Flut.",
+   "Eis am Morgen geht auch!",
+   "Die Luft da oben schmeckt nach Sternen.",
+   "Mein Opa baute die Seilbahn mit drei Schrauben zu wenig.",
+   "Die sturste heißt Geduld.",
+   "Ich bleib, bis die Finger runzeln.",
+   "Jedes Fundstück bewahrt ein Stück Geschichte.",
+   "Gutes Eisen singt, wenn man draufhaut.",
+   "Meine Vogelscheuche schaut jeden Morgen woandershin.",
+   "Die Frösche proben, wenn es Nacht wird.",
+   "Das Meer gibt alles zurück, aber es dauert.",
+   "Tritt nicht auf die Knochen. Sie haben Humor, aber nicht so viel.",
+   "Ich bewache die Tür. Wovor, hat mir keiner gesagt.",
+   "Ein Haus verschwindet. Ich hab's gesehen! Fast.",
+   "Pssst… die Bücher schlafen.",
+   "Du riechst nach Sonne!",
+   "Tee braucht drei Minuten. Ein Gespräch so lange, wie es will.",
+   "Hier ist die Uhr vor lauter Hitze stehen geblieben.",
+   "Der Vulkan grummelt, aber er ist nur müde.",
+   "Ich pflanze jede Woche eine Farbe.",
+   "Im Iglu ist es warm. Kaum zu glauben, oder?",
+   "Früher war ich Pirat. Heute bin ich Rentner und Gärtner.",
+   "Heute kann man weit sehen. Richtig weit.",
+   "Pssst… sprich leise. Hier in der Nähe schläft jemand.",
+   "Ich male dieses Wasser jeden Tag. Es posiert nie zweimal gleich."
+  ],
+  "lendas": [
+   "Der Wal vom Spiegelsee",
+   "Die flüsternde Eiche",
+   "Die wartende Blume",
+   "Der Schatz von Kapitän Namenlos",
+   "Der schlafende Riese",
+   "Der Brunnen ohne Boden",
+   "Das verschwindende Haus",
+   "Das Flussmonster",
+   "Die wandernde Vogelscheuche",
+   "Der König vom Moor",
+   "Die Stadt unter der Erde",
+   "Der vergessene König",
+   "Das Tor, das zuhört",
+   "Das Totem, das sein Gesicht wechselt",
+   "Das Schnarchen des Vulkans",
+   "Die Bienenkönigin der Farben",
+   "Der weiße Riese",
+   "Der Kartenpapagei"
+  ],
+  "prontas": [
+   "Hi!",
+   "Gehen wir angeln?",
+   "Wollen wir Freunde sein?",
+   "Dein Outfit ist toll!",
+   "Komm mit!",
+   "Ich habe einen Schatz gefunden!"
+  ],
+  "festas": [
+   [
+    "gh",
+    "Unabhängigkeitstag",
+    "In Ghana ziehen Schulen in den Landesfarben durch die Straßen."
+   ],
+   [
+    "es",
+    "Tag des Buches und der Rose",
+    "In Katalonien tauscht man ein Buch gegen eine Rose."
+   ],
+   [
+    "th",
+    "Songkran",
+    "In Thailand beginnt das neue Jahr mit einer Wasserschlacht."
+   ],
+   [
+    "nl",
+    "Königstag",
+    "In den Niederlanden wird alles orange, sogar die Boote."
+   ],
+   [
+    "fi",
+    "Vappu",
+    "In Finnland kommt der Frühling mit Picknick und Luftschlangen."
+   ],
+   [
+    "no",
+    "17. Mai",
+    "In Norwegen ziehen Kinder den ganzen Tag mit Fähnchen umher."
+   ],
+   [
+    "it",
+    "Tag der Republik",
+    "In Italien malen Flugzeuge drei Farben an den Himmel."
+   ],
+   [
+    "pt",
+    "Portugal-Tag",
+    "Portugal feiert mit Musik und den Gedichten von Camões."
+   ],
+   [
+    "br",
+    "Junifest",
+    "In Brasilien gibt es Lagerfeuer, Mais, Tanz und Wimpel."
+   ],
+   [
+    "fr",
+    "Fest der Musik",
+    "In Frankreich wird jede Ecke zur Bühne."
+   ],
+   [
+    "pe",
+    "Inti Raymi",
+    "In Peru eröffnet das Sonnenfest das Neujahr der Inka."
+   ],
+   [
+    "ca",
+    "Kanada-Tag",
+    "In Kanada: morgens Pfannkuchen, abends Feuerwerk."
+   ],
+   [
+    "us",
+    "4. Juli",
+    "In den USA: Grillen, Parade und Feuerwerk."
+   ],
+   [
+    "in",
+    "Unabhängigkeitstag",
+    "In Indien füllt sich der Himmel mit Drachen."
+   ],
+   [
+    "cl",
+    "Fiestas Patrias",
+    "In Chile tanzen alle Cueca mit einem Tuch in der Hand."
+   ],
+   [
+    "za",
+    "Tag des Erbes",
+    "In Südafrika trägt und kocht jeder, was zu seiner Kultur gehört."
+   ],
+   [
+    "de",
+    "Tag der Einheit",
+    "Deutschland feiert den Tag, an dem es wieder eins wurde."
+   ],
+   [
+    "kr",
+    "Hangul-Tag",
+    "Korea feiert sein eigenes Alphabet."
+   ],
+   [
+    "mx",
+    "Tag der Toten",
+    "In Mexiko empfangen Blumen und Süßes die Verstorbenen."
+   ],
+   [
+    "pl",
+    "Unabhängigkeitstag",
+    "In Polen gibt es gefüllte Hörnchen und Flaggen am Fenster."
+   ],
+   [
+    "jp",
+    "Setsubun",
+    "In Japan wirft man Bohnen aus der Tür, damit das Pech geht."
+   ]
+  ]
+ },
+ "it": {
+  "falas": [
+   "Colleziono suoni di pioggia: undici.",
+   "Ho imparato a suonare sulle pentole!",
+   "La mia preferita si chiama Martedì.",
+   "La grotta respira. Pian piano, di notte.",
+   "Se c'è musica, ci sono!",
+   "Ho perso solo una gara. Contro il vento.",
+   "Ogni cartolina sa del luogo da cui viene.",
+   "In fondo, mi piace solo chiacchierare.",
+   "Ho fatto un vestito per la luna.",
+   "Il mio pesce più grosso era come una barca. Quasi.",
+   "Un albero è un orologio molto lento.",
+   "Se vado piano vedo più bestioline.",
+   "Oggi ho bruciato tre torte. Ottime.",
+   "Ho contato quarantasette tipi di nuvole.",
+   "Sono la più veloce della via! Quasi.",
+   "Salto pozzanghere.",
+   "Siediti, ti racconto una storia.",
+   "Di giorno dormo. La notte è più educata.",
+   "Quando vado a fondo sento una nota lunga.",
+   "La mia tavola ha un nome: Signora Schiuma.",
+   "Il castello durò fino alla marea.",
+   "Anche il gelato a colazione va bene!",
+   "L'aria di lassù sa di stelle.",
+   "Mio nonno costruì la funivia con tre viti in meno.",
+   "La più testarda si chiama Pazienza.",
+   "Resto finché ho le dita a grinze.",
+   "Ogni cosa trovata custodisce un pezzetto di storia.",
+   "Il ferro buono canta quando lo batti.",
+   "Il mio spaventapasseri si sveglia sempre girato da un'altra parte.",
+   "Le rane fanno le prove quando cala la notte.",
+   "Il mare ridà tutto, ma con calma.",
+   "Non calpestare le ossa. Hanno senso dell'umorismo, ma non troppo.",
+   "Sorveglio la porta. Da cosa, non si sa.",
+   "C'è una casa che sparisce. L'ho vista! Quasi.",
+   "Ssst… i libri stanno dormendo.",
+   "Hai profumo di sole!",
+   "Il tè vuole tre minuti. La chiacchiera, il tempo che le pare.",
+   "Qui l'orologio si è fermato dal caldo.",
+   "Il vulcano brontola, ma è solo sonno.",
+   "Pianto un colore a settimana.",
+   "Dentro l'igloo fa caldo. Sembra una bugia, vero?",
+   "Ero un pirata. Oggi sono in pensione e faccio il giardiniere.",
+   "Oggi si vede lontano. Lontano davvero.",
+   "Shhh… parla piano. Qui vicino c'è chi dorme.",
+   "Dipingo quest'acqua ogni giorno. Non ripete mai la posa."
+  ],
+  "lendas": [
+   "La balena del Lago Specchio",
+   "La quercia che sussurra",
+   "Il fiore che aspetta",
+   "Il tesoro del Capitano Senza Nome",
+   "Il gigante che dorme",
+   "Il pozzo senza fondo",
+   "La casa che sparisce",
+   "Il mostro del fiume",
+   "Lo spaventapasseri che cammina",
+   "Il re della palude",
+   "La città sottoterra",
+   "Il Re Dimenticato",
+   "Il portale che ascolta",
+   "Il totem che cambia faccia",
+   "Il russare del vulcano",
+   "L'ape regina dei colori",
+   "Il gigante bianco",
+   "Il pappagallo della mappa"
+  ],
+  "prontas": [
+   "Ciao!",
+   "Andiamo a pescare?",
+   "Diventiamo amici?",
+   "Adoro il tuo look!",
+   "Vieni con me!",
+   "Ho trovato un tesoro!"
+  ],
+  "festas": [
+   [
+    "gh",
+    "Festa dell'Indipendenza",
+    "In Ghana le scuole sfilano con i colori del paese."
+   ],
+   [
+    "es",
+    "Giorno del Libro e della Rosa",
+    "In Catalogna ci si scambia un libro e una rosa."
+   ],
+   [
+    "th",
+    "Songkran",
+    "In Thailandia l'anno nuovo inizia con una battaglia d'acqua."
+   ],
+   [
+    "nl",
+    "Festa del Re",
+    "Nei Paesi Bassi tutto diventa arancione, anche le barche."
+   ],
+   [
+    "fi",
+    "Vappu",
+    "In Finlandia la primavera arriva con picnic e stelle filanti."
+   ],
+   [
+    "no",
+    "17 maggio",
+    "In Norvegia i bambini sfilano tutto il giorno con le bandierine."
+   ],
+   [
+    "it",
+    "Festa della Repubblica",
+    "In Italia gli aerei dipingono il cielo con i tre colori."
+   ],
+   [
+    "pt",
+    "Giorno del Portogallo",
+    "Il Portogallo festeggia con musica e poesie di Camões."
+   ],
+   [
+    "br",
+    "Festa di giugno",
+    "In Brasile ci sono falò, mais, quadriglia e bandierine."
+   ],
+   [
+    "fr",
+    "Festa della Musica",
+    "In Francia ogni angolo diventa un palco."
+   ],
+   [
+    "pe",
+    "Inti Raymi",
+    "In Perù la festa del Sole apre l'anno nuovo degli Inca."
+   ],
+   [
+    "ca",
+    "Giorno del Canada",
+    "In Canada, pancake al mattino e fuochi la sera."
+   ],
+   [
+    "us",
+    "4 luglio",
+    "Negli Stati Uniti: barbecue, sfilate e fuochi."
+   ],
+   [
+    "in",
+    "Festa dell'Indipendenza",
+    "In India il cielo si riempie di aquiloni."
+   ],
+   [
+    "cl",
+    "Fiestas Patrias",
+    "In Cile tutti ballano la cueca col fazzoletto in mano."
+   ],
+   [
+    "za",
+    "Giorno del Patrimonio",
+    "In Sudafrica ognuno veste e cucina ciò che è del suo popolo."
+   ],
+   [
+    "de",
+    "Festa dell'Unità",
+    "La Germania festeggia il giorno in cui è tornata una sola."
+   ],
+   [
+    "kr",
+    "Giorno dell'Hangul",
+    "La Corea fa festa al proprio alfabeto."
+   ],
+   [
+    "mx",
+    "Giorno dei Morti",
+    "In Messico fiori e dolci accolgono chi non c'è più."
+   ],
+   [
+    "pl",
+    "Festa dell'Indipendenza",
+    "In Polonia si mangiano cornetti ripieni e si espone la bandiera."
+   ],
+   [
+    "jp",
+    "Setsubun",
+    "In Giappone si lanciano fagioli dalla porta per scacciare la sfortuna."
+   ]
+  ]
+ },
+ "nl": {
+  "falas": [
+   "Ik spaar regengeluiden. Ik heb er elf.",
+   "Ik leerde spelen op pannen!",
+   "Mijn lieveling heet Dinsdag.",
+   "De grot ademt. Heel traag, 's nachts.",
+   "Is er muziek? Dan ben ik erbij!",
+   "Ik verloor één race. Van de wind.",
+   "Elke kaart ruikt naar waar hij vandaan komt.",
+   "Eigenlijk klets ik gewoon graag.",
+   "Ik maakte de maan een jurk.",
+   "Mijn grootste vis was zo groot als een boot. Bijna.",
+   "Een boom is een heel trage klok.",
+   "Als ik traag loop, zie ik meer beestjes.",
+   "Drie taarten verbrand vandaag. Ze waren top.",
+   "Ik telde al zevenenveertig soorten wolken.",
+   "Ik ben de snelste van de straat! Bijna.",
+   "Ik oefen plasspringen.",
+   "Kom zitten, ik vertel een verhaal.",
+   "Overdag slaap ik. De nacht is beleefder.",
+   "Als ik diep duik, hoor ik een lange noot.",
+   "Mijn plank heet Mevrouw Schuim.",
+   "Mijn kasteel hield stand tot de vloed.",
+   "IJs in de ochtend mag ook!",
+   "De lucht daarboven smaakt naar sterren.",
+   "Mijn opa bouwde de kabelbaan met drie schroeven te weinig.",
+   "De koppigste heet Geduld.",
+   "Ik blijf tot mijn vingers rimpelen.",
+   "Elke vondst bewaart een stukje geschiedenis.",
+   "Goed ijzer zingt als je erop slaat.",
+   "Mijn vogelverschrikker staat elke ochtend een andere kant op.",
+   "De kikkers oefenen als de nacht valt.",
+   "De zee geeft alles terug, maar traag.",
+   "Niet op de botten trappen. Ze hebben humor, maar niet zóveel.",
+   "Ik bewaak de deur. Waartegen, dat zei niemand.",
+   "Er is een huis dat verdwijnt. Ik zag het! Bijna.",
+   "Sst… de boeken slapen.",
+   "Jij ruikt naar zon!",
+   "Thee heeft drie minuten nodig. Een gesprek zo lang het wil.",
+   "Hier stopte de klok door de hitte.",
+   "De vulkaan bromt, maar hij heeft gewoon slaap.",
+   "Ik plant elke week één kleur.",
+   "In de iglo is het warm. Niet te geloven, hè?",
+   "Ik was piraat. Nu ben ik gepensioneerd en tuinman.",
+   "Vandaag kun je ver kijken. Echt ver.",
+   "Sst… praat zacht. Hier vlakbij slaapt iemand.",
+   "Ik schilder dit water elke dag. Het poseert nooit twee keer gelijk."
+  ],
+  "lendas": [
+   "De walvis van het Spiegelmeer",
+   "De fluisterende eik",
+   "De wachtende bloem",
+   "De schat van Kapitein Naamloos",
+   "De slapende reus",
+   "De bodemloze put",
+   "Het verdwijnende huis",
+   "Het riviermonster",
+   "De wandelende vogelverschrikker",
+   "De moeraskoning",
+   "De stad onder de grond",
+   "De vergeten koning",
+   "De poort die luistert",
+   "De totem die van gezicht wisselt",
+   "Het gesnurk van de vulkaan",
+   "De bijenkoningin van de kleuren",
+   "De witte reus",
+   "De kaartpapegaai"
+  ],
+  "prontas": [
+   "Hoi!",
+   "Zullen we gaan vissen?",
+   "Zullen we vrienden zijn?",
+   "Wat een leuke outfit!",
+   "Kom mee!",
+   "Ik heb een schat gevonden!"
+  ],
+  "festas": [
+   [
+    "gh",
+    "Onafhankelijkheidsdag",
+    "In Ghana lopen scholen in optocht in de landskleuren."
+   ],
+   [
+    "es",
+    "Dag van Boek en Roos",
+    "In Catalonië ruilen mensen een boek voor een roos."
+   ],
+   [
+    "th",
+    "Songkran",
+    "In Thailand begint het nieuwe jaar met een watergevecht."
+   ],
+   [
+    "nl",
+    "Koningsdag",
+    "In Nederland wordt alles oranje, zelfs de boten."
+   ],
+   [
+    "fi",
+    "Vappu",
+    "In Finland komt de lente met picknick en slingers."
+   ],
+   [
+    "no",
+    "17 mei",
+    "In Noorwegen lopen kinderen de hele dag met vlaggetjes."
+   ],
+   [
+    "it",
+    "Dag van de Republiek",
+    "In Italië schilderen vliegtuigen drie kleuren in de lucht."
+   ],
+   [
+    "pt",
+    "Portugaldag",
+    "Portugal viert met muziek en gedichten van Camões."
+   ],
+   [
+    "br",
+    "Junifeest",
+    "In Brazilië zijn er vuren, maïs, dans en vlaggetjes."
+   ],
+   [
+    "fr",
+    "Feest van de Muziek",
+    "In Frankrijk wordt elke hoek een podium."
+   ],
+   [
+    "pe",
+    "Inti Raymi",
+    "In Peru opent het Zonnefeest het Incanieuwjaar."
+   ],
+   [
+    "ca",
+    "Canadadag",
+    "In Canada: 's ochtends pannenkoeken, 's avonds vuurwerk."
+   ],
+   [
+    "us",
+    "4 juli",
+    "In de Verenigde Staten: barbecue, optocht en vuurwerk."
+   ],
+   [
+    "in",
+    "Onafhankelijkheidsdag",
+    "In India vult de lucht zich met vliegers."
+   ],
+   [
+    "cl",
+    "Fiestas Patrias",
+    "In Chili danst iedereen de cueca met een zakdoek in de hand."
+   ],
+   [
+    "za",
+    "Erfgoeddag",
+    "In Zuid-Afrika draagt en kookt iedereen iets van zijn cultuur."
+   ],
+   [
+    "de",
+    "Dag van de Eenheid",
+    "Duitsland viert de dag waarop het weer één werd."
+   ],
+   [
+    "kr",
+    "Hangeuldag",
+    "Korea viert feest voor zijn eigen alfabet."
+   ],
+   [
+    "mx",
+    "Dag van de Doden",
+    "In Mexico verwelkomen bloemen en zoetigheid wie er niet meer is."
+   ],
+   [
+    "pl",
+    "Onafhankelijkheidsdag",
+    "In Polen horen er gevulde croissants en vlaggen bij."
+   ],
+   [
+    "jp",
+    "Setsubun",
+    "In Japan gooien ze bonen de deur uit om pech te verjagen."
+   ]
+  ]
+ },
+ "pl": {
+  "falas": [
+   "Zbieram odgłosy deszczu. Mam jedenaście.",
+   "Moja nauka grania? Walenie w garnki!",
+   "Mój ulubiony to Wtorek.",
+   "Jaskinia oddycha. Powolutku, nocą.",
+   "Gdzie muzyka, tam ja!",
+   "Jedna przegrana w wyścigu. Z wiatrem.",
+   "Każda kartka pachnie miejscem, skąd jest.",
+   "W sumie po prostu lubię gadać.",
+   "Suknia dla Luny to moje dzieło.",
+   "Moja największa ryba była jak łódź. Prawie.",
+   "Drzewo to bardzo powolny zegar.",
+   "Wolnym krokiem widać więcej robaczków.",
+   "Trzy ciasta dziś spalone. Były pyszne.",
+   "Liczę chmury: już czterdzieści siedem rodzajów.",
+   "Nikt na ulicy nie jest szybszy! Prawie.",
+   "Ćwiczę skoki przez kałuże.",
+   "Siadaj, opowiem ci historię.",
+   "W dzień śpię. Noc jest grzeczniejsza.",
+   "Gdy nurkuję głęboko, słyszę długą nutę.",
+   "Moja deska ma imię: Pani Piana.",
+   "Mój zamek przetrwał do przypływu.",
+   "Lody rano też się liczą!",
+   "Powietrze tam na górze smakuje gwiazdami.",
+   "Dziadek zbudował kolejkę bez trzech śrubek.",
+   "Najbardziej uparta to Cierpliwość.",
+   "Siedzę, aż palce się pomarszczą.",
+   "Każde znalezisko przechowuje kawałek historii.",
+   "Dobre żelazo śpiewa, gdy się w nie stuka.",
+   "Mój strach na wróble co rano patrzy w inną stronę.",
+   "Żaby mają próby, gdy zapada noc.",
+   "Morze wszystko oddaje, tylko powoli.",
+   "Nie depcz po kościach. Mają poczucie humoru, ale bez przesady.",
+   "Pilnuję drzwi. Przed czym? Nikt mi nie powiedział.",
+   "Jest taki dom, co znika. Widziałem! Prawie.",
+   "Ćśśś… książki śpią.",
+   "Pachniesz słońcem!",
+   "Herbata potrzebuje trzech minut. Rozmowa tyle, ile zechce.",
+   "Zegar stanął tu z gorąca.",
+   "Wulkan pomrukuje, ale to tylko sen.",
+   "Sadzę jeden kolor tygodniowo.",
+   "W igloo jest ciepło. Aż trudno uwierzyć, co?",
+   "Byłem piratem. Dziś jestem emerytem i ogrodnikiem.",
+   "Dziś widać daleko. Naprawdę daleko.",
+   "Ciii… mów cichutko. Ktoś tu blisko śpi.",
+   "Maluję tę wodę codziennie. Nigdy nie powtarza pozy."
+  ],
+  "lendas": [
+   "Wieloryb z Lustrzanego Stawu",
+   "Szepczący dąb",
+   "Kwiat, który czeka",
+   "Skarb Kapitana Bez Imienia",
+   "Śpiący olbrzym",
+   "Studnia bez dna",
+   "Znikający dom",
+   "Potwór z rzeki",
+   "Chodzący strach na wróble",
+   "Król bagna",
+   "Miasto pod ziemią",
+   "Zapomniany Król",
+   "Brama, która słucha",
+   "Totem, który zmienia twarze",
+   "Chrapanie wulkanu",
+   "Pszczela królowa kolorów",
+   "Biały olbrzym",
+   "Papuga z mapą"
+  ],
+  "prontas": [
+   "Cześć!",
+   "Idziemy na ryby?",
+   "Zostaniemy przyjaciółmi?",
+   "Uwielbiam twój strój!",
+   "Chodź ze mną!",
+   "Mam skarb!"
+  ],
+  "festas": [
+   [
+    "gh",
+    "Święto Niepodległości",
+    "W Ghanie szkoły maszerują w barwach kraju."
+   ],
+   [
+    "es",
+    "Dzień Książki i Róży",
+    "W Katalonii wymienia się książkę na różę."
+   ],
+   [
+    "th",
+    "Songkran",
+    "W Tajlandii nowy rok zaczyna się od bitwy na wodę."
+   ],
+   [
+    "nl",
+    "Dzień Króla",
+    "W Holandii wszystko robi się pomarańczowe, nawet łodzie."
+   ],
+   [
+    "fi",
+    "Vappu",
+    "W Finlandii wiosna przychodzi z piknikiem i serpentynami."
+   ],
+   [
+    "no",
+    "17 maja",
+    "W Norwegii dzieci cały dzień maszerują z chorągiewkami."
+   ],
+   [
+    "it",
+    "Święto Republiki",
+    "We Włoszech samoloty malują niebo w trzy kolory."
+   ],
+   [
+    "pt",
+    "Dzień Portugalii",
+    "Portugalia świętuje muzyką i wierszami Camõesa."
+   ],
+   [
+    "br",
+    "Święto czerwcowe",
+    "W Brazylii są ogniska, kukurydza, tańce i chorągiewki."
+   ],
+   [
+    "fr",
+    "Święto Muzyki",
+    "We Francji każdy róg staje się sceną."
+   ],
+   [
+    "pe",
+    "Inti Raymi",
+    "W Peru święto Słońca otwiera nowy rok Inków."
+   ],
+   [
+    "ca",
+    "Dzień Kanady",
+    "W Kanadzie rano naleśniki, wieczorem fajerwerki."
+   ],
+   [
+    "us",
+    "4 lipca",
+    "W Stanach Zjednoczonych: grill, parada i fajerwerki."
+   ],
+   [
+    "in",
+    "Święto Niepodległości",
+    "W Indiach niebo wypełniają latawce."
+   ],
+   [
+    "cl",
+    "Fiestas Patrias",
+    "W Chile wszyscy tańczą cuecę z chusteczką w dłoni."
+   ],
+   [
+    "za",
+    "Dzień Dziedzictwa",
+    "W RPA każdy ubiera się i gotuje po swojemu."
+   ],
+   [
+    "de",
+    "Dzień Jedności",
+    "Niemcy świętują dzień, w którym znów stały się jednością."
+   ],
+   [
+    "kr",
+    "Dzień Hangul",
+    "Korea świętuje własny alfabet."
+   ],
+   [
+    "mx",
+    "Dzień Zmarłych",
+    "W Meksyku kwiaty i słodycze witają tych, którzy odeszli."
+   ],
+   [
+    "pl",
+    "Święto Niepodległości",
+    "W Polsce to dzień rogali i flag w oknach."
+   ],
+   [
+    "jp",
+    "Setsubun",
+    "W Japonii wyrzuca się fasolę za drzwi, by przegnać pecha."
+   ]
+  ]
+ }
+}
