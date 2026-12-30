@@ -28,6 +28,9 @@ export function aplicativo() {
   return {arquivo: config.apk, versao, bytes: b.length, sha: createHash('sha256').update(b).digest('hex')};
 }
 
+// palavra de uma letra não fica sozinha no fim da linha: o espaço depois dela não quebra ("à noite", "w domu", "1 hora")
+const junta = v => typeof v === 'string' ? v.replace(/(?<=^|[\s(])([\p{L}\d]) (?=\S)/gu, '$1\u00a0') : Array.isArray(v) ? v.map(junta) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, junta(x)])) : v;
+
 export function montar() {
   fs.rmSync(SAIDA, {recursive: true, force: true}); fs.mkdirSync(SAIDA);
   for (const d of ['assets', 'baixar']) fs.cpSync(path.join(RAIZ, d), path.join(SAIDA, d), {recursive: true});
@@ -37,7 +40,7 @@ export function montar() {
   const fixa = cena => Object.fromEntries(['largo', 'alto'].map(q => [q, existe(`assets/fixas/${cena}-${q}.webp`) ? `assets/fixas/${cena}-${q}.webp` : `assets/arte/${RESERVA[cena]}-${q}.webp`]));
   const largura = f => { const b = ler(f), k = b.indexOf('VP8L'); return 1 + (b.readUInt32LE(k + 9) & 0x3fff); };
   const medida = f => { const b = ler(f); if (b.toString('latin1', 12, 16) !== 'VP8X') throw new Error(`${f}: esperava uma imagem com transparência`); return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)]; };
-  const linguas = LINGUAS.map(([id, lang, og]) => ({id, lang, og, t: json(`idiomas/${id}.json`), pasta: id === 'en' ? '' : `${id}/`})).map(l => ({...l, nome: l.t.nome}));
+  const linguas = LINGUAS.map(([id, lang, og]) => ({id, lang, og, t: junta(json(`idiomas/${id}.json`)), pasta: id === 'en' ? '' : `${id}/`})).map(l => ({...l, nome: l.t.nome}));
   const comum = {...config, csp: CSP, marca, linguas, fixa, tem: cena => ['largo', 'alto'].every(q => existe(`assets/fixas/${cena}-${q}.webp`)), aparelho: medida('assets/fixas/aparelho.webp'), cenas: existe('assets/cenas.js') ? 'assets/cenas.js' : '', nomes: jogo.ordem.map(m => m.n), vitrine: [0, 1, 2].map(i => largura(`assets/arte/vitrine-${i}.webp`))};
   for (const l of linguas) {
     const tamanho = new Intl.NumberFormat(l.lang, {maximumFractionDigits: 1, minimumFractionDigits: 1}).format(apk.bytes / 1e6) + ' MB';

@@ -6,7 +6,7 @@ export function criaPalco({cv,quieto,guarda,caiu,avisa}){
 const R=new N.WebGLRenderer({canvas:cv,antialias:true,alpha:true,stencil:true,powerPreference:'low-power',preserveDrawingBuffer:guarda});R.setClearColor(0,0);R.autoClear=false;R.info.autoReset=false;
 const cenas=[],secs=[...document.querySelectorAll('[data-cena]')].map(el=>({el,nome:el.dataset.cena,l:0,top:0,h:1}));for(const s of secs)if(!s.el.style.touchAction)s.el.style.touchAction='pan-y';
 const e={R,W:0,H:0,vh:0,dpr:0,t:0,dt:0,vivo:!quieto,quieto,toque:null,sec:Object.fromEntries(secs.map(s=>[s.nome,s])),avisa,sujo:0,pinta:(n=40)=>{sujo=Math.max(sujo,n);pede()}};
-let lim=innerWidth<800?1.5:2,sujo=3,pausa=false,ult=0,ped=0,cont=0,ini=0,atual=null,suave=scrollY,morto=false;
+let lim=innerWidth<800?1.25:2,sujo=3,pausa=false,ult=0,ped=0,cont=0,ini=0,atual=null,suave=scrollY,morto=false;
 const mede=()=>{const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(devicePixelRatio||1,lim);e.vh=innerHeight;/* a mesma conta do site.css: deitado, o texto do topo fica ao lado do aparelho */e.larg=matchMedia('(min-width:600px) and (min-aspect-ratio:11/10)').matches;if(!w||w===e.W&&h===e.H&&d===e.dpr)return false;Object.assign(e,{W:w,H:h,dpr:d});R.setPixelRatio(d);R.setSize(w,h,false);/* outro tamanho de tela: nasce no lugar certo, sem escorregar do antigo */for(const s of secs)s.c=s.f=null;for(const c of cenas)c.mede?.(e);sujo=Math.max(sujo,3);return true};
 /* a rolagem da página é a do aparelho; só a cena a segue com um pouco de maciez */
 /* o que sobra livre na seção entre o texto e os controles, para a cena se encaixar ali (só em pé): c = quanto o centro desce, f = a altura livre */
@@ -20,13 +20,13 @@ function quadro(t){e.dt=Math.max(0,Math.min(.05,ult?(t-ult)/1000:.016));ult=t;e.
   const y0=Math.max(0,a),y1=Math.min(e.H,b);if(!c.pronta||y1-y0<1)continue;if(a<e.vh/2&&b>e.vh/2)meio=c;e.fresta=[0,e.H-y1,e.W,y1-y0];if(k++)R.clearDepth();try{c.anda(e);R.setScissorTest(true);R.setScissor(...e.fresta);R.clear(false,true,true);c.desenha(e)}catch(x){console.error(x);c.pronta=false}}
  R.setScissorTest(false);e.meio=meio;let n=null;for(const s of secs)if(s.top<=e.vh/2&&s.top+s.h>e.vh/2)n=s.nome;if(n!==atual){atual=n;avisa('cena',{cena:n})}
  window.__cenas={tri:R.info.render.triangles,cham:R.info.render.calls,dpr:e.dpr,cena:atual,quadros:(window.__cenas?.quadros||0)+1};if(sujo>0)sujo--}
-/* a cada 1,5 segundo vê se o celular dá conta: duas medidas ruins seguidas baixam a densidade (uma só pode ser cena carregando); três boas a sobem.
-   No piso da densidade, quatro medidas seguidas abaixo de 20 quadros por segundo devolvem a imagem fixa. Não conta a medida com cena carregando nem com um
+/* a cada segundo vê se o celular dá conta: duas medidas ruins seguidas, ou uma muito ruim (menos de 14 quadros), baixam a densidade; três boas a sobem.
+   No piso da densidade, três medidas seguidas abaixo de 20 quadros por segundo devolvem a imagem fixa. Não conta a medida com cena carregando nem com um
    buraco grande (a aba voltou, o aparelho engasgou). Mudar o tamanho apaga o palco: por isso a conta vem sempre antes do quadro */
 let mau=0,bom=0,fraco=0,caiuq=false,buraco=0,antes=0;
 const cai=()=>{if(morto)return;morto=true;R.setScissorTest(false);R.clear();caiu()};
-const conta=t=>{if(!ini){ini=antes=t;cont=buraco=0}buraco=Math.max(buraco,t-antes);antes=t;cont++;if(t-ini<=1500)return;const q=cont*1000/(t-ini),vale=!guarda&&e.vivo&&buraco<900&&!cenas.some(c=>c.perto&&!c.pronta);ini=t;cont=buraco=0;if(!vale)return void(mau=bom=fraco=0);
- mau=q<26?mau+1:0;bom=q>50?bom+1:0;fraco=lim<.8&&q<20?fraco+1:0;if(fraco>3)return cai();if(mau>1&&lim>.8){lim=lim>1.2?1:.75;mau=0;caiuq=true;mede()}else if(bom>2&&!caiuq&&lim<2){lim=2;mede()}};
+const conta=t=>{if(!ini){ini=antes=t;cont=buraco=0}buraco=Math.max(buraco,t-antes);antes=t;cont++;if(t-ini<=1000)return;const q=cont*1000/(t-ini),vale=!guarda&&e.vivo&&buraco<900&&!cenas.some(c=>c.perto&&!c.pronta);ini=t;cont=buraco=0;if(!vale)return void(mau=bom=fraco=0);
+ mau=q<26?mau+1:0;bom=q>50?bom+1:0;fraco=lim<.8&&q<20?fraco+1:0;if(fraco>2)return cai();if((mau>1||mau&&q<14)&&lim>.8){lim=lim>1.2&&q>=14?1:.75;mau=0;caiuq=true;mede()}else if(bom>2&&!caiuq&&lim<2){lim=2;mede()}};
 const visivel=()=>secs.some(s=>{const r=s.el.getBoundingClientRect();return r.bottom>-innerHeight*1.2&&r.top<innerHeight*2.2}),naTela=()=>secs.some(s=>{const r=s.el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight});
 function laco(t){ped=0;if(morto)return;if(document.hidden||!visivel()){if(sujo){sujo=0;R.setScissorTest(false);R.clear()}ult=ini=0;mau=fraco=0;return}const na=naTela();if(na)conta(t);else ini=0;if(morto)return;if(na?(e.vivo&&!pausa||sujo||suave!==scrollY):sujo||cenas.some(c=>!c.perto))quadro(t);
  if(na||sujo)pede()}

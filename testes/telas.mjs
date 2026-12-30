@@ -52,7 +52,7 @@ for (const motor of ['chromium', 'webkit']) {
   await caso('o idioma: sugere, não leva à força, e o menu abre e fecha pelo teclado', async ({pg}) => {
     await pg.goto(s.url); assert.equal(new URL(pg.url()).pathname, '/mopalu-website/'); assert.ok(await pg.locator('#sugestao').isVisible()); assert.match(await pg.locator('#sugestao p').textContent(), /Deutsch/);
     await pg.locator('#lingua summary').focus(); await pg.keyboard.press('Enter'); assert.ok(await pg.locator('#lingua ul').isVisible()); await pg.keyboard.press('Escape'); assert.ok(!await pg.locator('#lingua ul').isVisible());
-    await pg.evaluate(() => scrollTo(0, innerHeight * 2)); await pg.waitForFunction(() => document.querySelector('#sugestao').hidden); await pg.goto(s.url + '?de'); 
+    await pg.evaluate(() => scrollTo(0, innerHeight * 2)); await pg.waitForFunction(() => document.querySelector('#sugestao').getBoundingClientRect().bottom < 0); /* sobe com a página: nunca cobre as cenas */ await pg.goto(s.url + '?de'); 
     await pg.locator('#sugestao a').click(); await pg.waitForURL('**/de/'); assert.ok(!await pg.locator('#sugestao').isVisible());
   }, {locale: 'de-DE'});
   await caso('"Baixar" acompanha a rolagem: no Android baixa na hora; nos outros, leva à seção que diz que é só para Android', async ({pg}) => {

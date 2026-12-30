@@ -19,8 +19,10 @@ vec3 nasce(vec3 p,vec4 a,float tipo){float k=uMonta*1.25-a.z,m=mola(k/.25),q=smo
  if(tipo>.5&&tipo<1.5)p.x+=(sin(uTempo*(.9+uVento*.2)+a.x*1.7+a.y)*.05+sin(uTempo*2.3+a.y*2.)*.02+(uVento-1.)*.05)*y*.6*uVento;
  float d=distance(a.xy,uToque.xy),t=uTempo-uToque.z;if(d<uToque.w&&t>0.&&t<1.1){float h=t/1.1;y=y*(1.+.22*sin(h*18.)*exp(-h*5.))+abs(sin(h*6.28))*.5*exp(-h*3.5);}
  p.y=a.w+y;return p;}`;
+/* o desenho sem lados (jeito 1.25) vira de frente para a câmera: girando a cena, a árvore de longe não vira lâmina */
+export const GIRA='if(abs(aK.y-1.25)<.1){vec2 o=p.xz-aA.xy;p.xz=aA.xy+vec2(o.x*uGiro.x+o.y*uGiro.y,o.y*uGiro.x-o.x*uGiro.y);}';
 /* o recorte: serve à cidade, aos móveis e à gente */
-export const materialRecorte=(U,{vert,decl='',defs={}})=>new N.ShaderMaterial({uniforms:U,defines:defs,side:N.DoubleSide,vertexShader:`attribute vec3 aC;attribute vec4 aA;attribute vec2 aK;varying vec3 vC,vW;varying vec2 vK;varying float vH,vY;uniform float uTempo;${decl}
+export const materialRecorte=(U,{vert,decl='',defs={}})=>new N.ShaderMaterial({uniforms:U,defines:defs,side:N.DoubleSide,vertexShader:`attribute vec3 aC;attribute vec4 aA;attribute vec2 aK;varying vec3 vC,vW;varying vec2 vK;varying float vH,vY;uniform float uTempo;uniform vec2 uGiro;${decl}
 void main(){vC=aC;vK=aK;vH=fract(aA.x*3.7+aA.y*1.3);vec3 p=position;vY=p.y-aA.w;${vert}}`,
 fragmentShader:`varying vec3 vC,vW;varying vec2 vK;varying float vH,vY;uniform sampler2D uArte,uGlow;uniform vec2 uTam;${AMOSTRA}${LUZ}
 void main(){vec3 c=vC,b,gl=vec3(0.);float s=1.,g=0.,k=floor(vK.x+.5),o=floor(uTempo*3.)*.6;
@@ -43,9 +45,9 @@ const LADOS=[[[.45,.74,.36],[.27,.44,.27],[.62,.42,.27],[.5,.33,.22]],[[.95,.86,
 export function maquete(U,D,lugar,chao,o={}){const G=new N.Group(),{w,h}=lugar,M={G,w,h},cx=o.cx??w/2,cz=o.cz??h/2,raio=o.raio??Math.hypot(w,h)/2;
  const E=6,lc=document.createElement('canvas');lc.width=w*E;lc.height=h*E;const lx=lc.getContext('2d');lx.fillStyle='#000';lx.fillRect(0,0,lc.width,lc.height);lx.globalCompositeOperation='lighten';const oc=document.createElement('canvas');oc.width=lc.width;oc.height=lc.height;const ox=oc.getContext('2d');ox.fillStyle='#fff';ox.fillRect(0,0,oc.width,oc.height);ox.filter='blur(3px)';
  const poca=(x,z,r,c,f=1)=>{x*=E;z*=E;r*=E;const g=lx.createRadialGradient(x,z,0,x,z,r);g.addColorStop(0,c);g.addColorStop(.35,c+'c8');g.addColorStop(.7,c+'50');g.addColorStop(1,c+'00');lx.globalAlpha=f;lx.fillStyle=g;lx.fillRect(x-r,z-r,r*2,r*2)};
- const B=novo(),S=novo(),I=[],L=lugar.inst;M.postes=[];for(let i=0;i<L.length;i+=7)I.push(L.slice(i,i+7));I.sort((a,b)=>b[3]-a[3]);
- for(const[s,x0,y,z0,f,deita,j]of I){const x=x0-(o.dx||0)*16,z=z0-(o.dz||0)*16,W=D.sp[s][2],H=D.sp[s][3],X=(x+W/2)/16,Z=j===1?Math.round(z/16):z/16-f/32,d=Math.min(1,Math.hypot(X-cx,(Z-cz)*1.1)/raio+(o.atraso?.(X,Z)||0)),y0=(o.alto||0)+(lugar.degraus?Math.floor(y/48)*3:0),a=[X,Z,d*.94+(Math.abs(Math.sin(X*12.9+Z*78.2)*43758)%1)*.05,y0],Y=y+(o.alto||0)*16;
-  peca(B,D,s,x,Y,z,f,deita,j,a,o.verso);if(j===2){M.postes.push([X,Y/16+H/16-.45,z/16+.1]);poca(X,z/16+.2,4.6,'#ffcf8c')}if(W>45&&!deita&&H>45&&W<72&&!o.semPorta)poca(X,z/16+.5,3.4,'#ffc27a',.95);
+ const B=novo(),S=novo(),I=[],L=lugar.inst;M.postes=[];for(let i=0;i<L.length;i+=7)I.push(L.slice(i,i+7));/* a árvore em camadas gira inteira, em volta do tronco: as três camadas dividem o mesmo pé */if(o.gira)for(let i=0;i+2<I.length;i++)if(I[i][6]===1&&I[i+1][6]===1&&I[i+2][6]===1&&D.sp[I[i][0]][3]>22){const p=[(I[i][1]+D.sp[I[i][0]][2]/2-(o.dx||0)*16)/16,Math.round((I[i][3]-(o.dz||0)*16)/16)];for(const q of[0,1,2])I[i+q][7]=p}I.sort((a,b)=>b[3]-a[3]);
+ for(const[s,x0,y,z0,f,deita,j,pe]of I){const x=x0-(o.dx||0)*16,z=z0-(o.dz||0)*16,W=D.sp[s][2],H=D.sp[s][3],X=(x+W/2)/16,Z=j===1?Math.round(z/16):z/16-f/32,d=Math.min(1,Math.hypot(X-cx,(Z-cz)*1.1)/raio+(o.atraso?.(X,Z)||0)),y0=(o.alto||0)+(lugar.degraus?Math.floor(y/48)*3:0),a=[X,Z,d*.94+(Math.abs(Math.sin(X*12.9+Z*78.2)*43758)%1)*.05,y0];if(pe){a[0]=pe[0];a[1]=pe[1]}const Y=y+(o.alto||0)*16;
+  peca(B,D,s,x,Y,z,f,deita,pe?1.25:j,a,o.verso);if(j===2){M.postes.push([X,Y/16+H/16-.45,z/16+.1]);poca(X,z/16+.2,4.6,'#ffcf8c')}if(W>45&&!deita&&H>45&&W<72&&!o.semPorta)poca(X,z/16+.5,3.4,'#ffc27a',.95);
   ox.fillStyle=W>45?'#0009':'#0007';if(!deita)ox.fillRect(x/16*E-1,(z-f)/16*E-1,W/16*E+2,f/16*E+3);if(deita)continue;
   const n=Math.max(1,Math.ceil(f/9)),[ax,ay]=D.sp[s],u=[[ax,ay+H],[ax+W,ay+H],[ax+W,ay],[ax,ay]].map(([a,b])=>[a/D.W,b/D.H,0]);for(let q=0;q<n;q++){const zz=z-(n>1?f*q/(n-1):f/2);quad(S,[[x,Y,zz],[x+W,Y,zz],[x+W,Y+H,zz],[x,Y+H,zz]].map(p=>p.map(r=>r/16)),u,a,[0,j])}}
  for(const p of o.pocas||[])poca(...p);
@@ -54,7 +56,7 @@ export function maquete(U,D,lugar,chao,o={}){const G=new N.Group(),{w,h}=lugar,M
  D.tArte??=textura(D.arte);D.tLuz??=D.luzImg?textura(D.luzImg):vazia();
  const Q=M.U={...U,uMonta:{value:o.pronta?1:0},uFora:{value:0},uRaio:{value:999},uBuraco:{value:-1},uReg:{value:new N.Vector2(w,h)},uLuz:{value:textura(lc)},uAO:{value:textura(oc)},uArte:{value:D.tArte},uGlow:{value:D.tLuz},uTam:{value:new N.Vector2(D.W,D.H)},uGanho:{value:o.ganho||1},uChao:{value:textura(chao)},uCT:{value:new N.Vector2(chao.width,chao.height)},uLados:{value:LADOS[o.lado||0].map(c=>new N.Vector3(...c))},uCen:{value:new N.Vector2(cx,cz)}};
  const FIM='vW=p;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);';
- const cid=M.cidade=new N.Mesh(malha(B),materialRecorte(Q,{decl:NASCE,vert:'p=nasce(p,aA,aK.y);'+FIM}));cid.renderOrder=1;
+ const cid=M.cidade=new N.Mesh(malha(B),materialRecorte(Q,{decl:NASCE,vert:'p=nasce(p,aA,aK.y);'+GIRA+FIM}));cid.renderOrder=1;
  const sg=malha(S);const som=M.sombra=new N.Mesh(sg,materialSombra(Q,!o.inteira));som.renderOrder=3;
  /* o chão */
  const T=novo(),AL=o.alto||0,FU=o.fundo??-2.2,top=(x0,x1,z0,z1,y,v0=z0,v1=z1,n=lugar.hq||h)=>quad(T,[[x0,y,z1],[x1,y,z1],[x1,y,z0],[x0,y,z0]],[[x0/w,v1/n,y],[x1/w,v1/n,y],[x1/w,v0/n,y],[x0/w,v0/n,y]],[0,0,0],[0,0]),lado=(v,y,k)=>quad(T,v,[0,0,y],[0,0,0],[k,0]);
