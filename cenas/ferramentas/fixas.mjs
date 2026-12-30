@@ -1,0 +1,10 @@
+// Refaz as imagens fixas (assets/fixas/) a partir das próprias cenas. Antes: montar.sh e "node scripts/montar.mjs". Uso: node cenas/ferramentas/fixas.mjs [cena,cena]
+import fs from 'node:fs';import {chromium} from 'playwright';import {servir} from '../../scripts/servir.mjs';
+const PLANO={topo:[0,1500],mergulho:[.6,4000],cidade:[0,6000],dia:[0,6000,'hora',20.4],casa:[0,9500],mundo:[0,8000,'ilha','vulcao'],fundezas:[0,5000]},so=process.argv[2]?.split(','),raiz=new URL('../../assets/fixas/',import.meta.url);
+const s=await servir(),nav=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});fs.mkdirSync(raiz,{recursive:true});
+for(const[nome,w,h,d]of[['alto',390,844,1.5],['largo',1280,800,1]]){const pg=await(await nav.newContext({bypassCSP:true,viewport:{width:w,height:h},deviceScaleFactor:d})).newPage();await pg.addInitScript(()=>{window.__foto=1});await pg.goto(s.url);await pg.waitForFunction(()=>window.MopaluCenas?.vivo,null,{timeout:60000});
+ await pg.addStyleTag({content:'body *{visibility:hidden!important}#palco{visibility:visible!important}html{scroll-behavior:auto!important}'});
+ for(const[c,[l,espera,n,v]]of Object.entries(PLANO)){if(so&&!so.includes(c))continue;await pg.evaluate(([c,l,n,v])=>{const r=document.querySelector(`[data-cena=${c}]`).getBoundingClientRect();scrollTo(0,scrollY+r.top+l*(r.height-innerHeight));if(n)MopaluCenas.controle(n,v)},[c,l,n,v]);await pg.waitForTimeout(espera);
+  const png=(await pg.screenshot()).toString('base64'),webp=await pg.evaluate(async b=>{const i=new Image;i.src='data:image/png;base64,'+b;await i.decode();const k=document.createElement('canvas');k.width=i.width;k.height=i.height;k.getContext('2d').drawImage(i,0,0);return k.toDataURL('image/webp',.8).split(',')[1]},png);fs.writeFileSync(new URL(`${c}-${nome}.webp`,raiz),Buffer.from(webp,'base64'));console.log(c,nome,Math.round(webp.length*.75/1024)+' KB')}
+ await pg.context().close()}
+await nav.close();s.parar();process.exit();

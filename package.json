@@ -1,0 +1,22 @@
+{
+  "name": "mopalu-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "O site de divulgação do Mopalu.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "montar": "node scripts/montar.mjs",
+    "verificar": "node scripts/verificar.mjs",
+    "servir": "node scripts/servir.mjs 8080",
+    "teste": "node testes/telas.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.63.0",
+    "three": "0.188.0"
+  }
+}
