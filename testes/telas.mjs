@@ -30,12 +30,13 @@ const medir = () => {
   }
   for (const e of document.querySelectorAll('.bt,.opcoes label>span,summary,.elos a,#lingua a')) { if (!visivel(e)) continue; const r = e.getBoundingClientRect(); if (r.height < 43.5 || r.width < 43.5) l.push(`alvo pequeno (${Math.round(r.width)}x${Math.round(r.height)}): ${nome(e)}`); }
   for (const e of document.querySelectorAll('.bt>span,.opcoes label>span,.mesa label>span,#lingua a')) { if (!visivel(e)) continue; const rg = document.createRange(); rg.selectNodeContents(e); const y = new Set([...rg.getClientRects()].filter(r => r.width > 1).map(r => Math.round(r.top / 8))); if (y.size > 1) l.push(`botão em mais de uma linha: ${nome(e)}`); }
+  for (const e of document.querySelectorAll('h1,h2,h3')) { if (!visivel(e)) continue; for (const n of e.childNodes) if (n.nodeType === 3) for (const m of n.data.matchAll(/[^\s-]+(?=\s|$)/g)) { const g = document.createRange(); g.setStart(n, m.index); g.setEnd(n, m.index + m[0].length); if (new Set([...g.getClientRects()].map(r => Math.round(r.top / 8))).size > 1) l.push(`palavra partida no título: ${m[0]} em ${nome(e)}`); } }
   const b = [...document.querySelectorAll('#barra>*,.acoes>*')].filter(visivel).map(e => [e, e.getBoundingClientRect()]).filter(([e]) => !e.matches('.acoes')); for (const [e, r] of b) for (const [f, q] of b) if (e !== f && r.left < q.right - 1 && q.left < r.right - 1) l.push(`a barra se atropela: ${nome(e)} com ${nome(f)}`);
   return [...new Set(l)];
 };
 for (const motor of ['chromium', 'webkit']) {
   if (process.env.SO && process.env.SO !== motor) continue;
-  const nav = await pw[motor].launch(motor === 'chromium' ? {args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']} : {}), t0 = Date.now(), nova = async (op = {}) => { const ctx = await nav.newContext({viewport: {width: 390, height: 844}, locale: 'en-US', ...op}), pg = await ctx.newPage(), erros = []; pg.on('pageerror', e => erros.push(e.message)); pg.on('console', m => m.type() === 'error' && erros.push(m.text())); pg.on('request', r => { if (!r.url().startsWith(s.url) && !/^(data|blob):/.test(r.url())) erros.push(`pediu algo de fora: ${r.url()}`); }); if (!op.com3d) await pg.route('**/assets/cenas.js*', r => r.fulfill({contentType: 'text/javascript', body: ''})); return {ctx, pg, erros}; };
+  const nav = await pw[motor].launch(motor === 'chromium' ? {args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']} : {}), t0 = Date.now(), nova = async (op = {}) => { const ctx = await nav.newContext({viewport: {width: 390, height: 844}, locale: 'en-US', ...op}), pg = await ctx.newPage(), erros = []; pg.on('pageerror', e => erros.push(e.message)); pg.on('console', m => m.type() === 'error' && erros.push(m.text())); pg.on('request', r => { if (!r.url().startsWith(s.url) && !/^(data|blob):/.test(r.url())) erros.push(`pediu algo de fora: ${r.url()}`); }); if (op.foto) await pg.addInitScript(() => { window.__foto = 1; }); /* o navegador de teste desenha sem placa de vídeo: sem isto, cairia para as fixas */ if (!op.com3d) await pg.route('**/assets/cenas.js*', r => r.fulfill({contentType: 'text/javascript', body: ''})); return {ctx, pg, erros}; };
   // 1. As medidas, nos 8 idiomas
   for (const [id, lang] of LINGUAS) {
     const {ctx, pg, erros} = await nova({locale: lang}); await pg.goto(s.url + (id === 'en' ? '' : `${id}/`)); await pg.evaluate(() => document.fonts.ready);
@@ -85,8 +86,15 @@ for (const motor of ['chromium', 'webkit']) {
     await pg.locator('[name=tempo][value=neve]').check(); await pg.waitForFunction(() => document.querySelector('[name=estacao][value=inverno]').checked, null, {timeout: 20000});
     await pg.evaluate(() => document.dispatchEvent(new CustomEvent('mopalu:cena', {detail: {tipo: 'estado', ilha: 'vulcao'}}))); assert.ok(await pg.locator('[name=ilha][value=vulcao]').isChecked()); assert.match(await pg.locator('.onde').textContent(), /ronca/);
     await pg.evaluate(() => document.dispatchEvent(new CustomEvent('mopalu:cena', {detail: {tipo: 'estado', ilha: 'ilhota'}}))); assert.equal(await pg.locator('.onde').textContent(), '???');
-    for (const m of await pg.evaluate(medir)) falha('chromium 3D', m);
-  }, {com3d: true, viewport: {width: 1180, height: 820}});
+    await pg.waitForTimeout(400); /* a cor do botão muda em 0,15 s */ for (const m of await pg.evaluate(medir)) falha('chromium 3D', m);
+  }, {com3d: true, foto: true, viewport: {width: 1180, height: 820}});
+  if (motor === 'chromium') await caso('celular que não dá conta do 3D volta para as imagens fixas, mas não em segundo plano', async ({pg}) => {
+    await pg.addInitScript(() => { const r = window.requestAnimationFrame.bind(window); window.lento = 0; window.requestAnimationFrame = f => window.lento ? setTimeout(() => r(f), window.lento) : r(f); window.oculta = false; Object.defineProperty(document, 'hidden', {get: () => window.oculta}); });
+    await pg.goto(s.url + 'pt/'); await pg.waitForFunction(() => document.documentElement.classList.contains('cenas-vivas'), null, {timeout: 60000});
+    await pg.evaluate(() => { window.oculta = true; window.lento = 90; }); await pg.waitForTimeout(12000); assert.ok(await pg.evaluate(() => MopaluCenas.vivo), 'em segundo plano, não cai');
+    await pg.evaluate(() => { window.oculta = false; document.dispatchEvent(new Event('visibilitychange')); }); await pg.waitForFunction(() => document.documentElement.classList.contains('cenas-fixas'), null, {timeout: 45000});
+    assert.ok(await pg.locator('#topo .cheia img').isVisible()); assert.ok(!await pg.locator('.so-3d >> nth=0').isVisible());
+  }, {com3d: true, viewport: {width: 390, height: 500}});
   await caso('a página perdida mostra o caminho de volta em qualquer profundidade', async ({pg, erros}) => { await pg.goto(s.url + 'nada/aqui/dentro'); assert.ok(await pg.locator('h1').isVisible()); assert.equal(erros.length, 1); erros.length = 0; await pg.locator('.principal').click(); await pg.waitForURL(s.url); });
   console.log(`${motor}: ${Math.round((Date.now() - t0) / 1000)} s`); await nav.close();
 }

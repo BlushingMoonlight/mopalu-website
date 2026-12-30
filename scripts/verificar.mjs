@@ -5,6 +5,7 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {gzipSync} from 'node:zlib';
 import config from '../config.js';
+import {digital} from './cenas.mjs';
 import {montar, LINGUAS, RAIZ, SAIDA} from './montar.mjs';
 const erros = [], ler = f => fs.readFileSync(path.join(RAIZ, f), 'utf8'), no = f => fs.readFileSync(path.join(SAIDA, f), 'utf8');
 
@@ -62,5 +63,7 @@ for (const f of arquivos) {
 // 6. A prova é a cópia do jogo, inteira e muda: sem 3D, sem conversa com servidor e com o jogo salvo na memória.
 const prova = ler('prova/jogo/index.html'); if (!/connect-src 'none'/.test(prova) || !prova.includes('src="../prova.js"') || /three/.test(prova.match(/<script src="[^"]*three/)?.[0] || '')) erros.push('prova/jogo/index.html: rode de novo o scripts/copiar-jogo.mjs');
 for (const [, s] of prova.matchAll(/<script src="([^"]+)"/g)) if (!fs.existsSync(path.join(RAIZ, 'prova/jogo', s))) erros.push(`prova/jogo: falta ${s}`);
+// 7. O pacote do 3D saiu do código de cenas/ que está aqui.
+if (!ler('assets/cenas.js').trimEnd().endsWith(`//# cenas ${digital()}`)) erros.push('assets/cenas.js: não é o do código de cenas/: rode o cenas/ferramentas/montar.sh');
 if (erros.length) { console.error(`${erros.length} problema(s):\n- ${[...new Set(erros)].join('\n- ')}`); process.exit(1); }
 console.log(`Tudo certo: ${linguas.length} idiomas com ${base.length} textos cada, ${arquivos.length} arquivos no repositório.`);

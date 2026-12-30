@@ -89,7 +89,7 @@
  "numeros_h": "Petit compagnon, grand monde.",
  "numeros": [["52", "formes"], ["7", "îles"], ["44", "quêtes"], ["19", "légendes"], ["300+", "meubles"], ["8", "langues"]],
  "semnada_h": "Ce qu’il n’y a pas",
- "semnada": ["Pas de pub.", "Rien à acheter.", "Pas d’e-mail.", "Pas de mot de passe."],
+ "semnada": ["Pas de pub.", "Rien à acheter.", "Pas d’e-mail.", "On entre sans mot de passe."],
  "baixar_h": "On commence quand tu veux.",
  "nav_h": "Dans le navigateur",
  "nav_p": "Sur téléphone, tablette ou ordinateur. Rien à installer.",

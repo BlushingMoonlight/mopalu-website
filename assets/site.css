@@ -171,7 +171,7 @@ q{quotes:none;background:#fff;color:var(--tinta);border-radius:16px;padding:10px
 
 /* os números, o que não tem */
 #numeros h2{text-align:center}#numeros dl{display:grid;grid-template-columns:repeat(2,1fr);gap:34px 14px;margin-top:44px}#numeros dl div{display:flex;flex-direction:column-reverse;text-align:center}#numeros dd{font:800 clamp(62px,10vw,128px)/.92 Grandstander,sans-serif;letter-spacing:-.03em}#numeros dt{font-weight:700;font-size:18px;line-height:1.2}
-#semnada ul{display:grid;gap:.1em;font:800 clamp(42px,8.6vw,112px)/1.04 Grandstander,sans-serif;letter-spacing:-.02em}#semnada li:nth-child(even){color:#fff;text-shadow:0 3px 0 #16204f40;-webkit-text-stroke:0}#semnada li:nth-child(even){color:#1d3fa8;text-shadow:none}
+#semnada ul{display:grid;gap:.1em;font:800 clamp(38px,6.1vw,84px)/1.08 Grandstander,sans-serif;letter-spacing:-.02em}#semnada li:nth-child(even){color:#fff;text-shadow:0 3px 0 #16204f40;-webkit-text-stroke:0}#semnada li:nth-child(even){color:#1d3fa8;text-shadow:none}
 
 /* a turma que para em cima das bordas */
 .bando{display:flex;justify-content:flex-end;gap:6px}#semnada .bando{margin:34px 0 calc(-1*clamp(72px,10vw,132px))}#numeros .gente{margin:0 auto -6px}
@@ -208,6 +208,8 @@ footer{background:var(--marinho);color:#fff;padding-block:72px 96px;position:rel
 @media(min-width:900px) and (max-width:1279px){:is(#cidade,#dia)>.texto,.com-foto .texto,.cenas-vivas :is(#mergulho,#casa,#mundo,#fundezas) .texto{max-width:18rem;margin:70px 0 0 28px;padding:14px 16px 16px}.com-foto>.largo,.cenas-vivas :is(#casa,#mundo,#fundezas)>.largo{padding-inline:0!important}:is(#cidade,#dia)>.texto h2,.com-foto h2,.cenas-vivas :is(#mergulho,#casa,#mundo,#fundezas) h2{font-size:25px}:is(#cidade,#dia)>.texto p,.com-foto .texto p,.cenas-vivas :is(#mergulho,#casa,#mundo) .texto p{font-size:16px;line-height:1.4}.texto h2+p{margin-top:8px}}
 @media(max-width:499px){.mesa .opcoes{gap:4px}.mesa .opcoes label>span{padding:0 6px;font-size:14.5px}.mesa .rola label>span{padding:0 12px}#casa.com-foto .sala{width:calc(100% - 40px)}}
 @media(max-height:620px) and (max-width:499px){#topo .cheia img{top:21%}}
+@media(max-width:899px){.cenas-vivas #mergulho .texto{margin-inline:-4px}}
+@media(max-width:359px){h2{font-size:29px}}
 @media(max-width:339px){.caminhos .bt{padding:0 12px;font-size:16px}}
 @media(max-width:399px){.mesa{padding-inline:9px}.fases{column-gap:4px}.fases b{font-size:16px}#bicho{width:120px;height:140px}.fase{scale:.8;margin-inline:-8px}}
 @media(max-width:699px){.p2{top:50%}.p3{top:46%}}

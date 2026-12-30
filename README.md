@@ -52,6 +52,8 @@ Para os testes: `npm ci` e `npx playwright install chromium webkit`.
 
 ## A página e as cenas 3D
 
+- Mexeu em `cenas/`? `npm ci` e `sh cenas/ferramentas/montar.sh` refazem o `assets/cenas.js`; o `verificar.mjs` acusa o pacote que não saiu do código daqui.
+- Aparelho que não dá conta (abaixo de 20 quadros por segundo por uns 6 segundos, já na densidade mínima) volta sozinho para as imagens fixas.
 - Cada seção com `data-cena` (`topo`, `mergulho`, `cidade`, `dia`, `casa`, `mundo` e `fundezas`) é a janela de uma cena. O `<canvas id="palco">` fica preso atrás da página.
 - A página chama `MopaluCenas.iniciar({canvas, base})`. Quando o 3D põe a classe `cenas-vivas` no `<html>`, as imagens fixas (`.fixa`) somem sem mudar de lugar.
 - Os controles são HTML (`data-controle`) e chegam por `MopaluCenas.controle(nome, valor)`: `hora` (6 a 22), `tempo` (`sol`, `chuva`, `neve`, `bravo`), `estacao`

@@ -86,7 +86,7 @@
       if (d.tempo) { dia.dataset.t = d.tempo; aviso.hidden = d.tempo !== 'bravo'; }
       if (d.ilha) onde(d.ilha);
     }
-    if (d.tipo === 'viva') { manda('casa', $('[name=casa]:checked').value); if (parado) window.MopaluCenas.pausar(); } });
+    if (d.tipo === 'fixa') poeHora(); if (d.tipo === 'viva') { manda('casa', $('[name=casa]:checked').value); if (parado) window.MopaluCenas.pausar(); } });
 
   // o provador: 52 formas, 10 cores e 7 chapéus, com a arte do jogo em rosa-choque trocada pela cor escolhida
   const provador = $('.provador'), CORES = ['#f7b6c8', '#f59f8c', '#f5c08a', '#ffe27a', '#d5e58a', '#bde7c0', '#a8e0dc', '#b9d4f5', '#d9c2f0', '#fff7ea'], folhas = new Map(); let forma = 19, quadro = 0;
