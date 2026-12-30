@@ -13,11 +13,13 @@ anda(e){const{t,vivo,W,H}=e,p=e.P,mg=sv(.1,.4,p),abre=sv(.27,.39,p),al=1-sv(.03,
  if(!(e.toque&&e.P<.2)){girar+=vg;vg*=.93;const volta=Math.round(girar/(Math.PI*2))*Math.PI*2;if(Math.abs(vg)<.002)girar+=(volta-girar)*(vivo?.05:.2)}
  ap.dev.rotation.set((.1+Math.sin(t*.9)*.03)*al,(girar+(e.quieto?-.32:-.34+Math.sin(t*.7)*.2))*al,0);ap.dev.position.y=Math.sin(t*1.3)*.04*al;
  for(const k in ap.K){const b=ap.K[k];b.b.position.z+=((b.t>t||b.s?-.085:.035)-b.b.position.z)*.4}
- const tn=Math.tan(ca.fov*Math.PI/360),sT=e.sec.topo||{c:0,f:1},dist=larg?2.75/tn:Math.max(2.5/tn/(sT.f*.97),1.95/(tn*ca.aspect)),perto=Math.min(ap.LH/2/tn,ap.LW/2/(tn*ca.aspect))*.96,d=Math.exp(mix(Math.log(dist),Math.log(perto),mg)),lado=1-sv(.06,.24,p),des=larg?dist*tn*ca.aspect*.42*lado:0,dy=larg?0:-dist*tn*2*sT.c*lado;
+ const tn=Math.tan(ca.fov*Math.PI/360),sT=e.sec.topo||{c:0,f:1},dist=larg?Math.max(2.75/tn,3.35/(tn*ca.aspect)):Math.max(2.5/tn/(sT.f*.97),1.95/(tn*ca.aspect)),perto=Math.min(ap.LH/2/tn,ap.LW/2/(tn*ca.aspect))*.96,d=Math.exp(mix(Math.log(dist),Math.log(perto),mg)),lado=1-sv(.06,.24,p),des=larg?dist*tn*ca.aspect*.42*lado:0,dy=larg?0:-dist*tn*2*sT.c*lado;
  ca.position.set(-des,mix(0,ap.CY,sv(0,.55,mg))-dy,ap.FZ-.05+d);ca.lookAt(ca.position.x,ca.position.y,0);ca.updateMatrixWorld();
  ap.abre(abre);if(vivo||e.sujo)ap.corrente(vivo?2:e.sujo>2?90:2);
  const fe=t<feliz,fr=Math.floor(t*(fe?5:1.7))%2,s=pts[fe?1:0][fr].map(([a,b])=>(b+(fe&&fr?-3:0))*32+a);if(fe)for(const[a,b]of COR)s.push((b+3)*32+a+21);ap.tela(s,ic);ap.scene.updateMatrixWorld();
  fundo.material.uniforms.uT.value=t;e.janela=janela();e.abre=abre;},
+/* onde o aparelho está na tela, para o teste conferir que o texto não fica em cima */
+caixa(e){const b=new N.Box3().setFromObject(ap.shell),r=[1e9,1e9,-1e9,-1e9];for(let i=0;i<8;i++){v.set(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).project(ca);const x=(v.x+1)/2*e.W,y=(1-v.y)/2*e.H;r[0]=Math.min(r[0],x);r[1]=Math.min(r[1],y);r[2]=Math.max(r[2],x);r[3]=Math.max(r[3],y)}return r},
 fundoDe:e=>e.R.render(cf,ca),desenha:e=>e.R.render(ap.scene,ca),
 baixo(ev,e){const k=e.mira(ev,ca).intersectObjects([...ap.hits,ap.shell],false)[0]?.object.userData.k;if(k){e.toque.k=k;ap.K[k].s=1;aperta(k,e.t)}},
 move(ev,dx,e){if(e.toque.k)return;vg=dx*.009;girar+=vg},

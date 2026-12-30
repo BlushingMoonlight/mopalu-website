@@ -5,7 +5,6 @@ const ic = {
   lua: '<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500Z"/>',
   mundo: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
   baixa: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
-  joga: '<path fill="currentColor" d="M8 5v14l11-7z"/>',
   esq: '<path d="M15 5l-7 7 7 7"/>', dir: '<path d="M9 5l7 7-7 7"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>',
   dado: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01" stroke-width="3.200"/>'
 };
@@ -13,11 +12,13 @@ const svg = (n, k = '') => `<svg class="ic ${k}" viewBox="0 0 24 24" aria-hidden
 
 export function pagina({t, j, c}) {
   const r = c.raiz, arte = `${r}assets/arte/`;
-  const foto = (cena, alt, prioridade) => { const f = c.fixa(cena); return `<picture class="fixa cheia"><source media="(min-aspect-ratio:11/10)" srcset="${r}${f.largo}"><img src="${r}${f.alto}" alt="${e(alt)}" width="585" height="1266" ${prioridade ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></picture>`; };
+  // no topo, o aparelho é recortado: o fundo é o da página, e ele cabe inteiro embaixo do texto ou ao lado
+  const recorte = alt => `<img class="fixa aparelho" src="${r}assets/fixas/aparelho.webp" alt="${e(alt)}" width="${c.aparelho[0]}" height="${c.aparelho[1]}" fetchpriority="high">`;
+  const foto = (cena, alt) => { const f = c.fixa(cena); return `<picture class="fixa cheia"><source media="(min-aspect-ratio:11/10)" srcset="${r}${f.largo}"><img src="${r}${f.alto}" alt="${e(alt)}" width="585" height="1266" loading="lazy" decoding="async"></picture>`; };
   const laco = (n, q = 12, larga = 0) => `<span class="laco q${q}${larga ? ' larga' : ''}"><img src="${arte}lacos/${n}.webp" alt="" width="${(larga ? 160 : 128) * q}" height="${larga ? 120 : 96}" loading="lazy" decoding="async"></span>`;
   const tela = (n, alt, k = '', h = 176) => `<img class="pixel ${k}" src="${arte}telas/${n}.webp" alt="${e(alt)}" width="160" height="${h}" loading="lazy" decoding="async">`;
-  const jogar = (k = '') => `<a class="bt principal ${k}" href="${c.jogo}">${svg('joga')}<span>${e(t.jogar)}</span></a>`;
-  const baixar = (k = '') => `<a class="bt ${k}" href="${r}${c.apk.arquivo}" download>${svg('baixa')}<span>${e(t.baixar)}</span></a>`;
+  // o botão principal leva à seção de baixar; no Android, o site.js troca o destino pelo próprio aplicativo
+  const baixar = (k = '') => `<a class="bt principal vai-apk ${k}" href="#baixar" data-apk="${r}${c.apk.arquivo}">${svg('baixa')}<span>${e(k ? t.baixar_curto : t.baixar)}</span></a>`;
   const opcoes = (nome, titulo, l, marcada, k = '') => `<fieldset class="opcoes ${k}" data-controle="${nome}"><legend class="so-voz">${e(titulo)}</legend>${l.map(([v, s]) => `<label><input type="radio" name="${nome}" value="${v}"${v === marcada ? ' checked' : ''}><span>${e(s)}</span></label>`).join('')}</fieldset>`;
   const morador = (i, k = '') => `<i class="gente ${k}" data-m="${i}"></i>`;
   const bando = l => `<div class="bando" aria-hidden="true">${l.map(m => morador(m)).join('')}</div>`;
@@ -55,17 +56,17 @@ ${c.linguas.map(l => `<link rel="alternate" hreflang="${l.lang}" href="${c.site}
  <div class="acoes">
   <button id="pausa" class="bt redondo" aria-pressed="false" aria-label="${e(t.pausar)}" data-continuar="${e(t.continuar)}" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="p" fill="currentColor" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="c" fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
   <details id="lingua"><summary class="bt redondo" aria-label="${e(t.idioma)}: ${e(t.nome)}">${svg('mundo')}</summary><ul>${linguas}</ul></details>
-  ${jogar('fixo')}
+  ${baixar('fixo')}
  </div>
 </header>
 <main id="conteudo" tabindex="-1">
 
 <section id="topo" data-cena="topo">
- ${foto('topo', t.topo_alt, 1)}
+ ${recorte(t.topo_alt)}
  <div class="texto">
   <h1>${e(t.topo_h)}</h1>
   <p>${e(t.topo_p)}</p>
-  <p class="botoes" id="botoes">${jogar()}${baixar('so-android')}</p>
+  <p class="botoes" id="botoes">${baixar()}</p>
   <p class="dica so-3d">${e(t.topo_dica)}</p>
  </div>
 </section>
@@ -93,18 +94,6 @@ ${c.linguas.map(l => `<link rel="alternate" hreflang="${l.lang}" href="${c.site}
   <div class="hora">${svg('sol', 'sol')}<input data-controle="hora" type="range" min="6" max="22" step=".05" value="20.5" aria-label="${e(t.dia_hora)}">${svg('lua', 'lua')}</div>
   ${opcoes('tempo', t.dia_tempo, ['sol', 'chuva', 'neve', 'bravo'].map(v => [v, t['tempo_' + v]]), 'sol')}
   ${opcoes('estacao', t.dia_estacao, ['primavera', 'verao', 'outono', 'inverno'].map(v => [v, t['est_' + v]]), 'primavera', 'so-3d')}
- </div>
-</section>
-
-<section id="jogue" class="cor-sol">
- <div class="largo duas">
-  <div class="texto"><h2>${e(t.jogue_h)}</h2><p class="lead">${e(t.jogue_p)}</p>
-   <ul class="notas"><li>${e(t.jogue_1)}</li><li>${e(t.jogue_2)}</li></ul>
-   <p class="depois">${e(t.jogue_3)}</p><p>${jogar('escuro')}</p></div>
-  <div class="moldura" id="prova" data-src="${r}prova/jogo/index.html?l=${c.id}" data-titulo="${e(t.jogue_quadro)}">
-   <div class="visor"><div class="capa">${tela('praca-dia', '')}<button class="bt principal grande" id="provar" hidden>${svg('joga')}<span>${e(t.jogue_ir)}</span></button><p class="carregando" role="status" hidden>${e(t.jogue_carregando)}</p></div></div>
-   <button class="bt redondo" id="fecha-prova" aria-label="${e(t.jogue_fechar)}" hidden>${svg('x')}</button>
-  </div>
  </div>
 </section>
 
@@ -195,11 +184,12 @@ ${c.linguas.map(l => `<link rel="alternate" hreflang="${l.lang}" href="${c.site}
  <div class="largo">
   <h2>${e(t.baixar_h)}</h2>
   <div class="caminhos">
-   <div class="cartao nav"><h3>${e(t.nav_h)}</h3><p>${e(t.nav_p)}</p><p>${jogar()}</p><p class="miudo">${e(t.nav_dica)}</p><p class="miudo so-outros">${e(t.so_nav)}</p>${tela('praca-outono', '', 'janela')}</div>
-   <div class="cartao app"><h3>${e(t.app_h)}</h3><p>${e(t.app_p)}</p><p>${baixar()}</p>
+   <div class="cartao app"><h3>${e(t.app_h)}</h3><p>${e(t.app_p)}</p><p><a class="bt principal" id="apk" href="${r}${c.apk.arquivo}" download>${svg('baixa')}<span>${e(t.baixar)}</span></a></p>
+    <div class="sem-android"><p><b>${e(t.so_android)}</b></p><p>${e(t.abrir_no)}</p><p class="endereco"><a href="${c.site}${c.pasta}">${e((c.site + c.pasta).replace('https://', ''))}</a></p></div>
     <dl class="ficha"><div><dt>${e(t.app_ficha.versao)}</dt><dd>${c.apk.versao}</dd></div><div><dt>${e(t.app_ficha.tamanho)}</dt><dd>${c.apk.tamanho}</dd></div><div><dt>${e(t.app_ficha.android)}</dt><dd>${e(t.app_ficha.android_v)}</dd></div><div class="cod"><dt>${e(t.app_ficha.sha)}</dt><dd><code>${c.apk.sha.replace(/(.{8})/g, '$1<wbr>')}</code></dd></div></dl></div>
+   ${tela('praca-outono', '', 'janela')}
   </div>
-  <div class="antes"><h3>${e(t.antes_h)}</h3><ol>${t.antes.map(([a, b]) => `<li><b>${e(a)}</b> ${e(b)}</li>`).join('')}</ol><p>${e(t.antes_perm)}</p><p>${e(t.antes_save)}</p></div>
+  <div class="antes"><h3>${e(t.antes_h)}</h3><ol>${t.antes.map(([a, b]) => `<li><b>${e(a)}</b> ${e(b)}</li>`).join('')}</ol><p>${e(t.antes_perm)}</p></div>
  </div>
 </section>
 
@@ -212,9 +202,9 @@ ${c.linguas.map(l => `<link rel="alternate" hreflang="${l.lang}" href="${c.site}
  <div class="largo">${bando([5, 18, 30, 22])}
   <p class="marca">Mopalu</p>
   <p class="feito">${e(t.rodape_feito)}</p>
-  <p>${jogar()}</p>
+  <p>${baixar()}</p>
   <p>${e(t.rodape_priv)}</p>
-  <ul class="elos"><li><a href="${c.jogo}privacidade.html">${e(t.rodape_jogo)}</a></li><li><a href="${c.contato}">${e(t.rodape_contato)}</a></li><li><a href="${r}licencas.txt">${e(t.rodape_lic)}</a></li></ul>
+  <ul class="elos"><li><a href="${c.privacidade}">${e(t.rodape_jogo)}</a></li><li><a href="${c.contato}">${e(t.rodape_contato)}</a></li><li><a href="${r}licencas.txt">${e(t.rodape_lic)}</a></li></ul>
   <p class="miudo">${e(t.rodape_aviso)}</p>
   <p class="miudo">© 2026 Mopalu. ${e(t.rodape_dir)}</p>
  </div>
