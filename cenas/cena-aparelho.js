@@ -8,8 +8,8 @@ const COR=['.##.##.','#######','#######','.#####.','..###..','...#...'].flatMap(
 let girar=0,vg=0,ic=0,feliz=-9;
 const janela=()=>{const a=ap.dev.localToWorld(v.set(-ap.LW/2,ap.CY-ap.LH/2,ap.FZ-.05)).project(ca),x=a.x,y=a.y,b=ap.dev.localToWorld(v2.set(ap.LW/2,ap.CY+ap.LH/2,ap.FZ-.05)).project(ca);return[x,y,b.x,b.y]};
 const aperta=(k,t)=>{if(k==='A')ic=ic%9+1;else{if(k==='C')ic=0;feliz=t+1.6}ap.K[k].t=t+.15};
-return{ativa:p=>p<.42,toca:p=>p<.2,fundo,mede(e){fundo.material.uniforms.uA.value.set(e.W/e.H,1);fundo.material.uniforms.uC.value.set(e.W/e.H>1.1?.71:.5,e.W/e.H>1.1?.52:.36);ca.aspect=e.W/e.H;ca.updateProjectionMatrix()},
-anda(e){const{t,vivo,W,H}=e,p=e.P,mg=sv(.1,.4,p),abre=sv(.27,.39,p),al=1-sv(.03,.16,p),larg=W/H>1.1;
+return{ativa:p=>p<.42,toca:p=>p<.2,fundo,mede(e){fundo.material.uniforms.uA.value.set(e.W/e.H,1);fundo.material.uniforms.uC.value.set(e.larg?.71:.5,e.larg?.52:.36);ca.aspect=e.W/e.H;ca.updateProjectionMatrix()},
+anda(e){const{t,vivo,W,H}=e,p=e.P,mg=sv(.1,.4,p),abre=sv(.27,.39,p),al=1-sv(.03,.16,p),larg=e.larg;
  if(!(e.toque&&e.P<.2)){girar+=vg;vg*=.93;const volta=Math.round(girar/(Math.PI*2))*Math.PI*2;if(Math.abs(vg)<.002)girar+=(volta-girar)*(vivo?.05:.2)}
  ap.dev.rotation.set((.1+Math.sin(t*.9)*.03)*al,(girar+(e.quieto?-.32:-.34+Math.sin(t*.7)*.2))*al,0);ap.dev.position.y=Math.sin(t*1.3)*.04*al;
  for(const k in ap.K){const b=ap.K[k];b.b.position.z+=((b.t>t||b.s?-.085:.035)-b.b.position.z)*.4}
