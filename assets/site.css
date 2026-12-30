@@ -157,8 +157,8 @@ q{quotes:none;background:#fff;color:var(--tinta);border-radius:16px;padding:10px
 
 /* com os outros */
 .roda{position:relative;height:clamp(300px,40vw,380px);border-radius:28px;background:url(arte/telas/praca-dia.webp) 50% 0/cover;image-rendering:pixelated;box-shadow:0 6px 0 var(--sombra);overflow:hidden}
-.roda div{position:absolute;display:grid;justify-items:center;width:max-content;max-width:44%;translate:-50% 0}.roda q{font-size:15px;padding:8px 12px}
-.p0{left:20%;top:14%}.p1{left:78%;top:4%}.p2{left:25%;top:55%}.p3{left:78%;top:52%}
+.roda div{position:absolute;display:grid;justify-items:center;width:max-content;max-width:42%;translate:-50% 0}.roda q{font-size:15px;padding:8px 12px}
+.p0{left:20%;top:14%}.p1{left:76%;top:4%}.p2{left:25%;top:55%}.p3{left:76%;top:52%}
 #juntos h3{margin-block:56px 20px}.idades p{padding:18px 20px 20px}#juntos .meio{margin-block:26px 0;font-weight:600}#juntos .largo>.duas+h3{text-align:center}
 
 /* os números, o que não tem */
@@ -213,7 +213,7 @@ footer{background:var(--marinho);color:#fff;padding-block:72px 96px;position:rel
 @media(max-height:700px) and (max-width:899px){#topo .texto{padding-top:72px}h1{font-size:32px}}
 
 /* o cartão curto não deixa palavra sozinha na última linha */
-[data-cena] .texto p,.cartao>p,.lead,.fases span,.paises li,.duas .texto p,.feito,summary{text-wrap:balance}.antes li,.elos{text-wrap:pretty}
+[data-cena] .texto p,.cartao>p,.lead,.fases span,.paises li,.duas .texto p,p.meio,.feito,summary{text-wrap:balance}.antes li,.elos{text-wrap:pretty}
 .cores>label{flex:none}
 @media(min-width:900px){.escolha .cores{display:grid;grid-template-columns:repeat(5,auto);justify-content:start}.escolha .cores legend{grid-column:1/-1}
  #mundo .mesa:has(.rola){width:max-content;max-width:calc(100% - 2*var(--lado))}
