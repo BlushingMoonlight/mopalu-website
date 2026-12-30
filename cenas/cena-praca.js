@@ -10,7 +10,7 @@ const TOUR=[[22,29],[17,36.5],[6.5,28],[7,21],[13,24],[22,18.6],[22,12],[17,9.4]
 const cidade=async(n,pronta)=>{const[D,c]=await Promise.all([pacote('praca-'+n,1),figura('praca-'+n+'-chao')]);const m=maquete(U,D,{w:W,h:H,inst:D.inst},c,{inteira:1,verso:1,dx:X0,dz:Y0,cx:20,cz:22,raio:27,lado:{outono:6,inverno:7}[n]||0,pronta,ganho:n==='inverno'?1.13:1,atraso:(x,z)=>z>23.5&&!pronta&&n==='primavera'&&!M.primavera?.usada?.3:0,pocas:[[20,20,5,'#a9d0ff',.6],[18.4,15.3,3,'#ffb8a0',.9],[21.6,15.3,3,'#ffb8a0',.9],[20.6,6.6,5.5,'#ffc987'],[16.5,5,3.4,'#ffb066']]});m.D=D;m.E=pecasDoMundo(U,E,n,m);m.G.add(m.E);return m};
 /* tudo dentro da cena fica em medidas da praça, com o canto da maquete em 0,0; "p()" traz do mapa do jogo */
 const p=(x,y)=>[x-X0,y-Y0];
-return{secoes:['topo','mergulho','cidade','dia'],get cam(){return cam},lugares:()=>lug,livre:x=>livre=x,estado:()=>({hora:h,tempo,estacao:est}),
+return{secoes:['topo','mergulho','cidade','dia'],get cam(){return cam},lugares:()=>lug,medidas:()=>({pan,gx,lon,x:L.x,wpp}),livre:x=>livre=x,estado:()=>({hora:h,tempo,estacao:est}),
 async carrega(){const[gd]=await Promise.all([pacote('gente'),document.fonts?Promise.race([document.fonts.load('800 92px Grandstander').catch(()=>0),new Promise(r=>setTimeout(r,1500))]):0]);ap=cenaAparelho(R,gd);this.ap=ap;await new Promise(r=>setTimeout(r));
  E=await mundoEmVolta();U=uniformes();U.uOrig.value.set(...p(...INI));cena=new N.Scene;cam=new N.PerspectiveCamera(30,1,.3,460);cena.add(ceu(U),nuvens(U,Array.from({length:26},(_,i)=>{const a=i/26*6.283+sorte(i,1)*.2,r=150+sorte(i,2)*60;return[20+Math.sin(a)*r,16+sorte(i,3)*40,15-Math.cos(a)*r,24+sorte(i,4)*26,a]})));chaoM=chaoDoMundo(U,E);cena.add(chaoM);
  M.primavera=at=await cidade('primavera');M.primavera.usada=1;lug=[...at.D.lug,['fonte',20,24,2.6,23,0]];cena.add(at.G);chaoM.V.uLuz.value=at.E.luz.value;chaoM.V.uReg.value=at.E.reg.value;chaoM.V.uLO=at.E.LO;chaoM.material.uniforms.uLO=at.E.LO;const g=[...at.D.livre];mp=mapa(Array.from({length:H},(_,y)=>g.slice((y+Y0)*44+X0,(y+Y0)*44+X0+W).join('')).join(''),W,H);
@@ -42,7 +42,7 @@ anda(e){const s=e.sec,{t,dt,vivo,quieto}=e,mm=s.mergulho,to=s.topo;let P=mm?(mm.
  const sc=s.cidade,sd=s.dia,cc=ret?mix(sc?.c||0,sd?.c||0,emDia)*sv(.42,.7,P):0,ff=ret?mix(sc?.f||1,sd?.f||1,emDia):1;
  /* "lon" é a vista de longe, com a cidade pequena no meio do mundo: ao sair do visor, e de novo no dia. Na seção da cidade a câmera chega perto */
  lon=Math.max(emDia,sv(.5,.7,P)*(sc?sv(e.vh*.3,e.vh,sc.top):0));
- const lar=ret?mix(16.5,34,lon):mix(50,100,lon),Df=Math.max(lar/2/(f*cam.aspect),(ret?mix(27,66,lon)/mix(1,ff,sv(.42,.7,P)):mix(32,60,lon))/2/f),el=ret?mix(.5,.4,lon):mix(.42,.34,lon),lc=s.cidade?.l||0,or=(quieto?.1:mix(-.3,.2,(clamp((P-.5)*5)+lc+ld)/3)+Math.sin(t*.15)*.02)*(ret?.7:1)+gx*(1-emDia),vira=clamp(Math.abs(gx)/.9),baixa=0;wpp=lar/e.W;
+ const lar=ret?mix(16.5,34,lon):mix(50,100,lon),Df=Math.max(lar/2/(f*cam.aspect),(ret?mix(27,66,lon)/mix(1,ff,sv(.42,.7,P)):mix(32,60,lon))/2/f),el=ret?mix(.5,.4,lon):mix(.37,.31,lon),lc=s.cidade?.l||0,or=(quieto?.1:mix(-.3,.2,(clamp((P-.5)*5)+lc+ld)/3)+Math.sin(t*.15)*.02)*(ret?.7:1)+gx*(1-emDia),vira=clamp(Math.abs(gx)/.9),baixa=0;wpp=lar/e.W;
  U.uNv.value.set(Df*1.12+6,Df*1.12+190,sobe);
  /* o arrasto: em pé, corre a cidade e, na beirada, gira em volta dela; deitado, gira. Uns segundos depois volta sozinho, pelo lado mais curto */
  if(!e.toque&&(t-tp>5||indo)){const q=Math.pow(.5,dt);gx-=Math.round(gx/6.2832)*6.2832;pan*=q;gx*=q}
@@ -52,7 +52,7 @@ anda(e){const s=e.sec,{t,dt,vivo,quieto}=e,mm=s.mergulho,to=s.topo;let P=mm?(mm.
  /* onde fica o horizonte na tela, para o céu e a névoa se encontrarem ali */
  cam.updateMatrixWorld();cam.getWorldDirection(v);v.y=0;v.normalize().multiplyScalar(4000).add(cam.position);v.y=cam.position.y;v.project(cam);U.uHor.value=sobe>.5?clamp((v.y+1)/2,-.4,2):-1;
  /* o balão voa sobre os campos do leste; o teleférico vai e vem; a barca e um barco andam no mar */
- {const g=G.atores,a=g[29],k=mix(1.5,3,lon),longe=sobe>.75;a.ve=longe&&tempo!=='bravo';a.x=(ret?31:52)+Math.sin(t*.03)*3;a.y=(ret?9:12)+k+Math.sin(t*.4)*.4;a.z=ret?-16:-10;a.sx=a.sy=k*.8;a.ry=or;a.sombra=0;
+ {const g=G.atores,a=g[29],k=mix(1.5,3,lon),longe=sobe>.75;a.ve=longe&&tempo!=='bravo';{/* sempre do outro lado da cidade, para nunca passar na frente da câmera */const u=(ret?11:32)+Math.sin(t*.03)*3,w=ret?-35:-29,c=Math.cos(or),s=Math.sin(or);a.x=20+u*c+w*s;a.z=19-u*s+w*c}a.y=(ret?9:12)+k+Math.sin(t*.4)*.4;a.sx=a.sy=k*.8;a.ry=or;a.sombra=0;
   for(const n of[30,31]){const b=g[n],u=(t*.022+(n-30)*.5)%1,w=n===30?u:1-u;b.ve=longe;b.x=mix(cabo[0].x,cabo[1].x,w);b.y=mix(cabo[0].y,cabo[1].y,w)-2.85;b.z=mix(cabo[0].z,cabo[1].z,w)+.4;b.ry=Math.sin(t*1.4+n)*.09;b.sx=b.sy=1;b.sombra=0}
   for(const[n,z,ve,d]of[[32,78,.9,1],[33,92,.6,-1]]){const b=g[n],u=(t*ve+n*31)%150;b.ve=longe;b.x=d>0?u-50:100-u;b.z=z;b.y=-.3+Math.sin(t*1.5+n)*.1;b.espelha=1;b.vira=d;b.sx=b.sy=n===32?1.5:1.3;b.ry=Math.sin(t*.9+n)*.04;b.sombra=0}
   for(const n of[34,35]){const b=g[n],u=t*.2+n*2;b.ve=longe;b.x=24+Math.sin(u)*26;b.z=62+Math.cos(u*.8)*9;b.y=7+Math.sin(t*.7+n);b.sx=1.4;b.sy=1.4*(.75+.35*Math.sin(t*9+n));b.espelha=1;b.vira=Math.cos(u)>0?1:-1;b.sombra=0}

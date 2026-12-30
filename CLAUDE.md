@@ -23,12 +23,13 @@ Leia o [`README.md`](README.md): as pastas, os comandos e o contrato com as cena
 - **Público e sem nome:** nada de nome do dono, telefone, e-mail, token, senha nem chave, também em commit. Para fora, é "uma pessoa só, no Brasil".
 - **Obra original:** nenhum nome, desenho ou texto de marca de terceiro, nem para comparar, nem de aparelho (só "Android", que é o do aplicativo). O `scripts/verificar.mjs` barra os da lista.
 - **Só a verdade:** os números são os do código do jogo (a lista está no `verificar.mjs`). Nunca prometa morar na cobertura, praça cheia, conversa livre, online para menor de 13,
-  loja de aplicativos nem abrir sem internet no navegador. Sem depoimento nem número de jogadores. A ajuda da IA é dita às claras.
-- **Endereço só no `config.js`:** é a exceção à regra do servidor, porque é por ele que se joga.
+  loja de aplicativos nem versão para outro sistema que não o Android. Sem depoimento nem número de jogadores. A ajuda da IA é dita às claras.
+- **Endereço só no `config.js`:** o do servidor do jogo só aparece no link das regras e da privacidade, a exceção à regra do servidor.
 - **Nada de fora, nada guardado:** sem cookie, contador, som automático, letra ou script de outro lugar. Se um dia entrar algo assim, a frase de privacidade do rodapé muda no mesmo PR.
 - **Texto novo** entra nos 8 arquivos de `idiomas/`, na mesma chave. Botão em uma linha só, nos 8 idiomas, em 320 pontos.
-- **Um botão principal:** "Jogar agora". O APK é o segundo, só no Android e na seção de baixar. Nunca mandar desligar proteção do celular.
+- **Ninguém joga sem baixar:** nada de jogo no navegador, nem prova, nem quadro, nem link para jogar (o `verificar.mjs` confere).
+- **Um botão principal:** "Baixar". No Android baixa o APK direto; nos outros aparelhos leva à seção de baixar, que diz que é só para Android. Nunca mandar desligar proteção do celular.
+- **O mundo não acaba na cidade:** nenhuma cena mostra só um quadrado solto. O que há em volta é o mapa do próprio jogo, e nada do que ele não tem.
 - **Caminho sempre relativo**; só a 404, o mapa do site e as metas usam o endereço inteiro, tirado do `config.js`.
 - **Movimento:** tudo para fora da tela, pelo botão de pausa e com "reduzir movimento".
-- `prova/jogo/` é cópia do jogo: muda no `mopalu-sistema` e volta pelo `scripts/copiar-jogo.mjs`.
 - Antes do push: `npm ci`, `node scripts/verificar.mjs` e, se mexeu na página, `node testes/telas.mjs`.

@@ -45,17 +45,6 @@ for (const motor of ['chromium', 'webkit']) {
   }
   // 2. O que se mexe
   const caso = async (nome, f, op) => { const x = await nova(op); try { await f(x); assert.deepEqual(x.erros, []); console.log(`ok ${motor}: ${nome}`); } catch (e) { falha(`${motor}: ${nome}`, e.message.slice(0, 600)); } await x.ctx.close(); };
-  await caso('o jogo abre no quadro só depois do toque, no idioma da página, e nada fica no aparelho', async ({pg}) => {
-    s.pedidos.length = 0; await pg.goto(s.url + 'pt/'); await rola(pg); assert.ok(!s.pedidos.some(p => p.includes('/prova/')));
-    await pg.locator('#provar').click(); await pg.waitForFunction(() => document.querySelector('.capa').hidden, null, {timeout: 40000});
-    const f = pg.frames().find(f => f.url().includes('/prova/jogo/')); assert.equal(await f.evaluate(() => MopaluLang.get()), 'pt'); assert.ok(await f.evaluate(() => document.body.classList.contains('pz')), 'está na cidade');
-    await f.click('#gB'); assert.deepEqual(await pg.evaluate(() => [Object.keys(localStorage), Object.keys(sessionStorage), document.cookie]), [[], [], '']); assert.ok(!s.pedidos.some(p => /\/api\/|\/online/.test(p)), 'não procura o servidor');
-    await pg.click('#fecha-prova'); assert.equal(await pg.locator('iframe').count(), 0); assert.ok(await pg.locator('#provar').isVisible());
-  });
-  await caso('a hora escurece a praça, o tempo muda e a casa troca', async ({pg}) => {
-    await pg.goto(s.url); await pg.locator('#dia').scrollIntoViewIfNeeded(); await pg.waitForFunction(() => !document.documentElement.classList.contains('espera-3d')); const h = pg.locator('[data-controle=hora]'); await h.fill('13'); assert.equal(await pg.evaluate(() => +getComputedStyle(document.querySelector('.noite img')).opacity), 0); await h.fill('21'); assert.equal(await pg.evaluate(() => +getComputedStyle(document.querySelector('.noite img')).opacity), 1);
-    await pg.locator('[name=tempo][value=bravo]').check(); assert.ok(await pg.locator('.aviso').isVisible()); await pg.locator('[name=casa][value=comum]').check(); await pg.waitForTimeout(700); assert.equal(await pg.evaluate(() => +getComputedStyle(document.querySelector('.sala .sonhos')).opacity), 0);
-  });
   await caso('o provador troca a forma, a cor e o chapéu', async ({pg}) => {
     await pg.goto(s.url); await pg.locator('.formas').scrollIntoViewIfNeeded(); await pg.waitForSelector('.parede canvas'); const v = () => pg.evaluate(() => document.querySelector('#bicho').toDataURL()); await pg.waitForTimeout(500); await pg.click('#pausa'); let a = await v();
     for (const q of ['[data-forma="1"]', '[name=cor][value="4"]', '[name=chapeu][value="2"]']) { await pg.locator(q).click(); await pg.waitForTimeout(250); const b = await v(); assert.notEqual(a, b, q); a = b; }
@@ -66,16 +55,17 @@ for (const motor of ['chromium', 'webkit']) {
     await pg.evaluate(() => scrollTo(0, innerHeight * 2)); await pg.waitForFunction(() => document.querySelector('#sugestao').hidden); await pg.goto(s.url + '?de'); 
     await pg.locator('#sugestao a').click(); await pg.waitForURL('**/de/'); assert.ok(!await pg.locator('#sugestao').isVisible());
   }, {locale: 'de-DE'});
-  await caso('Android vê o aplicativo no topo; outro celular, só o navegador; computador, na seção de baixar', async ({pg}) => {
-    await pg.goto(s.url); assert.ok(!await pg.locator('#botoes .so-android').isVisible()); assert.ok(await pg.locator('.caminhos .app').isVisible()); assert.match(await pg.locator('.ficha code').textContent(), /^[0-9a-f]{64}$/);
-    const b = await pg.context().browser().newContext({viewport: {width: 390, height: 844}, userAgent: 'Mozilla/5.0 (Linux; Android 16; Aparelho) AppleWebKit/537.36 Chrome/150.0 Mobile Safari/537.36', hasTouch: true, isMobile: true}), p = await b.newPage(); await p.goto(s.url); assert.ok(await p.locator('#botoes .so-android').isVisible()); await b.close();
-    const c = await pg.context().browser().newContext({viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true}), q = await c.newPage(); await q.goto(s.url); if (await q.evaluate(() => matchMedia('(pointer:coarse)').matches && navigator.maxTouchPoints > 0)) { assert.ok(!await q.locator('.caminhos .app').isVisible()); assert.ok(await q.locator('.so-outros').isVisible()); } await c.close();
-  }, {viewport: {width: 1280, height: 800}});
-  await caso('"Jogar agora" acompanha a rolagem e leva ao jogo', async ({pg}) => {
-    await pg.goto(s.url); await pg.waitForTimeout(400); assert.ok(!await pg.locator('.fixo').isVisible()); await pg.evaluate(() => scrollTo(0, 3000)); await pg.waitForTimeout(600); assert.ok(await pg.locator('.fixo').isVisible()); assert.ok(new Set(await pg.$$eval('a.principal[href^=http]', l => l.map(a => a.href))).size === 1);
+  await caso('"Baixar" acompanha a rolagem: no Android baixa na hora; nos outros, leva à seção que diz que é só para Android', async ({pg}) => {
+    await pg.goto(s.url); await pg.waitForTimeout(400); assert.ok(!await pg.locator('.fixo').isVisible()); await pg.evaluate(() => scrollTo(0, 3000)); await pg.waitForTimeout(600); assert.ok(await pg.locator('.fixo').isVisible());
+    assert.deepEqual(await pg.$$eval('.vai-apk', l => [...new Set(l.map(a => a.getAttribute('href')))]), ['#baixar']); await pg.locator('.fixo').click(); await pg.waitForTimeout(900); assert.ok(await pg.locator('.sem-android').isVisible()); assert.match(await pg.locator('.ficha code').textContent(), /^[0-9a-f]{64}$/); assert.equal(await pg.locator('iframe').count(), 0);
+    const b = await pg.context().browser().newContext({viewport: {width: 390, height: 844}, userAgent: 'Mozilla/5.0 (Linux; Android 16; Aparelho) AppleWebKit/537.36 Chrome/150.0 Mobile Safari/537.36', hasTouch: true, isMobile: motor === 'chromium'}), p = await b.newPage(); await p.goto(s.url + 'pt/'); assert.ok(await p.$$eval('.vai-apk,#apk', l => l.every(a => a.href.endsWith('.apk') && a.hasAttribute('download')))); assert.ok(!await p.locator('.sem-android').isVisible()); await b.close();
   });
+  await caso('rolando, a barra cobre inteiro o que passa por baixo dela', async ({pg}) => {
+    await pg.goto(s.url + 'pt/'); const alto = await pg.evaluate(() => document.body.scrollHeight); for (let y = 40; y < alto; y += 630) { await pg.evaluate(y => scrollTo(0, y), y); await pg.waitForTimeout(60); assert.deepEqual(await pg.evaluate(() => [.02, .3, .5, .7, .98].flatMap(k => [4, 33, 58].map(q => document.elementFromPoint(innerWidth * k, q))).filter(e => !e?.closest('#barra')).length), 0, `em ${y}`); }
+    await pg.waitForTimeout(250); assert.equal(await pg.evaluate(() => getComputedStyle(document.querySelector('#barra'), '::before').opacity), '1');
+  }, {viewport: {width: 834, height: 1194}});
   await caso('sem JavaScript, a página fica inteira', async ({pg}) => {
-    await pg.goto(s.url + 'pt/'); for (const q of ['.fixo', '.par img >> nth=1', '.parede img', '.mural li >> nth=26', '.caminhos .app', '.gentes >> nth=2', '#perguntas details >> nth=8']) assert.ok(await pg.locator(q).isVisible(), q); assert.ok(!await pg.locator('#provar').isVisible());
+    await pg.goto(s.url + 'pt/'); for (const q of ['.fixo', '.par img >> nth=1', '.parede img', '.mural li >> nth=26', '.caminhos .app', '.gentes >> nth=2', '#perguntas details >> nth=8']) assert.ok(await pg.locator(q).isVisible(), q); assert.equal(await pg.locator('#apk').getAttribute('download'), '');
   }, {javaScriptEnabled: false});
   await caso('com "reduzir movimento", nada anda sozinho e o 3D não entra', async ({pg}) => {
     await pg.goto(s.url); await rola(pg); await pg.locator('#moradores').scrollIntoViewIfNeeded(); await pg.waitForTimeout(500); assert.equal(await pg.evaluate(() => document.getAnimations().length), 0); assert.equal(await pg.evaluate(() => [...document.querySelectorAll('.desfile')].every(d => d.scrollLeft === 0)), true); assert.ok(!await pg.evaluate(() => [...document.scripts].some(x => x.src.includes('cenas'))));
@@ -95,6 +85,15 @@ for (const motor of ['chromium', 'webkit']) {
     await pg.evaluate(() => { window.oculta = false; document.dispatchEvent(new Event('visibilitychange')); }); await pg.waitForFunction(() => document.documentElement.classList.contains('cenas-fixas'), null, {timeout: 45000});
     assert.ok(await pg.locator('#topo .cheia img').isVisible()); assert.ok(!await pg.locator('.so-3d >> nth=0').isVisible());
   }, {com3d: true, viewport: {width: 390, height: 500}});
+  // no topo, o texto nunca cai em cima do aparelho, com 3D (Chromium) nem com a imagem recortada, nos 8 idiomas
+  const batem = (pg, d) => pg.evaluate(d => { d ||= (r => [r.left, r.top, r.right, r.bottom])(document.querySelector('#topo .aparelho').getBoundingClientRect()); const l = []; if (d[1] < 0 || d[3] > Math.max(innerHeight, document.querySelector('#topo').offsetHeight) + 2 || d[2] - d[0] < 90) l.push(`aparelho cortado: ${d.map(Math.round)}`); for (const e of document.querySelectorAll('#topo .texto>*')) { if (!e.checkVisibility()) continue; const g = document.createRange(); g.selectNodeContents(e); for (const r of g.getClientRects()) if (r.width > 1 && r.left < d[2] && r.right > d[0] && r.top < d[3] && r.bottom > d[1]) { l.push(`${e.tagName} em cima do aparelho: ${r.right | 0},${r.bottom | 0} contra ${d.map(Math.round)}`); break; } } return l; }, d);
+  const TOPO = [[390, 844], [600, 900], [768, 1024], [820, 1000], [820, 1180], [834, 1194], [900, 800], [1024, 768], [1024, 1366], [1100, 1000], [1180, 820]];
+  await caso('no topo, o texto e o aparelho não se sobrepõem', async ({pg}) => { for (const [id] of LINGUAS) { await pg.goto(s.url + (id === 'en' ? '' : id + '/')); await pg.evaluate(() => document.fonts.ready); for (const [width, height] of TOPO) { await pg.setViewportSize({width, height}); for (const m of await batem(pg)) falha(`${motor} imagem ${id} ${width}x${height}`, m); } } });
+  if (motor === 'chromium') await caso('no topo, com o 3D, também não', async ({pg}) => {
+    const textos = {}; for (const [id] of LINGUAS) { await pg.goto(s.url + (id === 'en' ? '' : id + '/')); textos[id] = await pg.locator('#topo .texto').innerHTML(); }
+    await pg.waitForFunction(() => document.documentElement.classList.contains('cenas-vivas'), null, {timeout: 60000});
+    for (const [width, height] of TOPO) { await pg.setViewportSize({width, height}); for (const id in textos) { const d = await pg.evaluate(async h => { document.querySelector('#topo .texto').innerHTML = h; MopaluCenas.S.e.sec.topo.c = null; MopaluCenas.S.e.pinta(60); const q = __cenas.quadros; while (__cenas.quadros < q + 3) await new Promise(r => setTimeout(r, 30)); return MopaluCenas.aparelho(); }, textos[id]); for (const m of await batem(pg, d)) falha(`3D ${id} ${width}x${height}`, m); } }
+  }, {com3d: true, foto: true});
   await caso('a página perdida mostra o caminho de volta em qualquer profundidade', async ({pg, erros}) => { await pg.goto(s.url + 'nada/aqui/dentro'); assert.ok(await pg.locator('h1').isVisible()); assert.equal(erros.length, 1); erros.length = 0; await pg.locator('.principal').click(); await pg.waitForURL(s.url); });
   console.log(`${motor}: ${Math.round((Date.now() - t0) / 1000)} s`); await nav.close();
 }

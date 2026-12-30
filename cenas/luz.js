@@ -23,13 +23,15 @@ export const LUZ=`
 uniform vec3 uCor,uFim;uniform float uNoite,uOnda,uSol,uNev,uTempo;uniform sampler2D uLuz;uniform vec2 uOrig,uReg,uLO;uniform vec3 uNv;
 /* a névoa do horizonte: some no céu o que está longe da câmera */
 vec3 nevoa(vec3 c,vec3 w){return mix(c,uFim,uNv.z*smoothstep(uNv.x,uNv.y,1./gl_FragCoord.w));}
-vec3 acende(vec3 c,vec3 w,float sombra,float alto){vec3 p=texture2D(uLuz,(w.xz-uLO)/uReg).rgb*uNoite*alto;vec3 r=max(c*uCor*sombra,c*p*vec3(1.12,1.02,.92));return r+p*p*vec3(.10,.06,.03);}
-vec3 onda(vec3 c,vec3 v,vec3 w){float d=distance(w.xz,uOrig)-uOnda;d+=(rnd(floor(w.xz*4.))-.5)*1.2;float k=smoothstep(0.,.35,-d);c=mix(v,c,k);return c+vec3(1.,.95,.7)*.5*smoothstep(1.4,0.,abs(d+.6))*step(.05,uOnda);}`;
-export function ceu(U){const m=new N.Mesh(new N.PlaneGeometry(2,2),new N.ShaderMaterial({uniforms:U,depthTest:false,depthWrite:false,vertexShader:`varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,1.,1.);}`,fragmentShader:`varying vec2 vU;uniform vec3 uCeu1,uCeu2,uAstro;uniform vec2 uAsp;uniform float uNoite,uTempo,uOnda,uCinza,uHor;${AMOSTRA}
+/* de dia não há luz a somar, e com a cidade montada não há onda: sai antes, e o quadro fica leve */
+vec3 acende(vec3 c,vec3 w,float sombra,float alto){if(uNoite<=0.)return c*uCor*sombra;vec3 p=texture2D(uLuz,(w.xz-uLO)/uReg).rgb*uNoite*alto;vec3 r=max(c*uCor*sombra,c*p*vec3(1.12,1.02,.92));return r+p*p*vec3(.10,.06,.03);}
+vec3 onda(vec3 c,vec3 v,vec3 w){if(uOnda>1e3)return c;float d=distance(w.xz,uOrig)-uOnda;d+=(rnd(floor(w.xz*4.))-.5)*1.2;float k=smoothstep(0.,.35,-d);c=mix(v,c,k);return c+vec3(1.,.95,.7)*.5*smoothstep(1.4,0.,abs(d+.6))*step(.05,uOnda);}`;
+/* o céu é pintado por último, só onde não há nada na frente: o que a cena cobre não custa */
+export function ceu(U){const m=new N.Mesh(new N.PlaneGeometry(2,2),new N.ShaderMaterial({uniforms:U,depthTest:true,depthWrite:false,vertexShader:`varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,1.,1.);}`,fragmentShader:`varying vec2 vU;uniform vec3 uCeu1,uCeu2,uAstro;uniform vec2 uAsp;uniform float uNoite,uTempo,uOnda,uCinza,uHor;${AMOSTRA}
 void main(){vec2 p=vU*uAsp;float y=vU.y;vec3 c=uHor>-.5?mix(uCeu2,uCeu1,smoothstep(uHor,uHor+.55,y)):mix(mix(uCeu2,uCeu1,smoothstep(.3,.95,y)),mix(uCeu2,uCeu1,.72),smoothstep(.36,.0,y));
  vec2 g=floor(p*120.);float r=rnd(g);c+=step(.9965,r)*smoothstep(.35,.9,y)*uNoite*(1.-uCinza)*(.55+.45*sin(uTempo*2.+r*900.))*vec3(1.,.96,.8);
  float gr=uAsp.x<1.1?130.:90.;vec2 a=(floor(p*gr)+.5)/gr-uAstro.xy*uAsp;a*=uAsp.x<1.1?1.35:1.;float d=length(a);vec3 k=uAstro.z>.5?vec3(1.,.95,.76):vec3(1.,.93,.62);float m=step(d,.05);if(uAstro.z>.5)m*=1.-step(length(a-vec2(.02,.012)),.04);c+=(k*.22*smoothstep(.3,.04,d))*(1.-uCinza);c=mix(c,k,m*(1.-uCinza));
- gl_FragColor=vec4(mix(vec3(.894,.925,.839),c,smoothstep(2.,14.,uOnda)),1.);}`}));m.frustumCulled=false;m.renderOrder=-10;return m}
+ gl_FragColor=vec4(mix(vec3(.894,.925,.839),c,smoothstep(2.,14.,uOnda)),1.);}`}));m.frustumCulled=false;m.renderOrder=5;return m}
 /* nuvens em pixels: [x, y, z, largura, giro] */
 export function nuvens(U,l){const c=document.createElement('canvas');c.width=40;c.height=16;const x=c.getContext('2d'),r=(a,b,w,h,f)=>{x.fillStyle=f;x.fillRect(a,b,w,h)};r(4,8,32,6,'#fff');r(8,5,12,4,'#fff');r(11,2,8,4,'#fff');r(20,4,10,5,'#fff');r(2,10,36,3,'#fff');r(4,13,32,1,'#c3d8f0');r(2,12,3,1,'#c3d8f0');r(20,8,10,1,'#e2eefa');
  const t=textura(c,N.NearestFilter);t.flipY=true;const p=[],u=[],f=[],i=[];l.forEach(([X,Y,Z,s,g=0],k)=>{const a=Math.cos(g)*s/2,b=Math.sin(g)*s/2;p.push(X-a,Y,Z-b,X+a,Y,Z+b,X+a,Y+s*.4,Z+b,X-a,Y+s*.4,Z-b);u.push(0,0,1,0,1,1,0,1);f.push(X,X,X,X);i.push(k*4,k*4+1,k*4+2,k*4,k*4+2,k*4+3)});const g=new N.BufferGeometry();g.setAttribute('position',new N.Float32BufferAttribute(p,3));g.setAttribute('uv',new N.Float32BufferAttribute(u,2));g.setAttribute('aF',new N.Float32BufferAttribute(f,1));g.setIndex(i);
