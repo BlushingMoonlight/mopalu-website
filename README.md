@@ -1,30 +1,28 @@
 # mopalu-website
 
-O site de divulgação do Mopalu, um jogo original de bichinho virtual em pixel art: uma página só, em 8 idiomas, com cenas 3D feitas com a arte do próprio jogo e um
-pedaço do jogo de verdade para experimentar ali mesmo. Mora em `https://blushingmoonlight.github.io/mopalu-website/` e pode ir para um domínio próprio sem mudar nada
+O site de divulgação do Mopalu, um jogo original de bichinho virtual em pixel art: uma página só, em 8 idiomas, com cenas 3D feitas com a arte e o
+mapa do próprio jogo. Joga-se só pelo aplicativo de Android, baixado daqui. Mora em `https://blushingmoonlight.github.io/mopalu-website/` e pode ir para um domínio próprio sem mudar nada
 além do `config.js`. O jogo e o servidor ficam no `mopalu-sistema`.
 
 ## Como funciona
 
 - **HTML estático.** O `scripts/montar.mjs` junta o modelo (`modelo/pagina.mjs`) e os textos (`idiomas/*.json`) e escreve o site em `_site/`, que não entra no repositório: a publicação monta de novo.
 - **Nada de fora:** sem cookie, sem contador, sem letra nem script de outro lugar. A política de segurança (CSP) está em cada página, por meta.
-- **Sem JavaScript, a página continua inteira.** Com ele, entram os desfiles, o provador, a prova do jogo e o 3D.
+- **Sem JavaScript, a página continua inteira.** Com ele, entram os desfiles, o provador e o 3D.
 - **O 3D entra por último** e só em aparelho que dá conta. Sem ele, ou com "reduzir movimento", ficam as imagens fixas.
-- **A prova do jogo** (`prova/`) é uma cópia do jogo com o salvo na memória: nada fica no aparelho e nenhuma conversa com servidor sai. Só carrega no toque.
 - **O aplicativo** é servido de `baixar/`. A versão, o tamanho e o SHA-256 da página saem do próprio arquivo.
 
 ## Pastas
 
 | Pasta ou arquivo | O que tem |
 | --- | --- |
-| `config.js` | O único lugar com endereços: o do site, o do jogo, o do APK e o de contato |
+| `config.js` | O único lugar com endereços: o do site, o da privacidade do jogo, o do APK e o de contato |
 | `modelo/pagina.mjs` | O HTML da página e da 404 |
 | `idiomas/` | Os textos, um arquivo por idioma, com as mesmas chaves. O `do-jogo.json` traz as falas, as lendas e as festas tiradas das traduções do jogo |
 | `assets/site.css`, `assets/site.js` | O visual e o que se mexe |
 | `assets/arte/` | A arte tirada do jogo: `lacos/` (tiras de 12 ou 14 quadros), `telas/`, os moradores, as formas e a vitrine |
 | `assets/fontes/`, `assets/marca/` | As letras (licença OFL, junto), o ícone e o cartão de compartilhar |
 | `cenas/`, `assets/cenas*`, `assets/fixas/` | O 3D: o código, o pacote pronto e as imagens fixas de cada cena |
-| `prova/` | A cópia do jogo, o `prova.js` e a `versao.json`. Nunca edite a cópia à mão |
 | `baixar/` | O APK da versão atual, um só |
 | `scripts/`, `testes/` | O que monta, confere e testa |
 
@@ -38,21 +36,22 @@ além do `config.js`. O jogo e o servidor ficam no `mopalu-sistema`.
 | `node testes/telas.mjs` | Os testes de tela, no Chromium e no WebKit, nos 8 idiomas, de 320 a 1440 |
 | `node testes/fotos.mjs <pasta> en,pt 390x844,1280x800` | Fotografa cada seção |
 | `node testes/cartao.mjs` | Refaz a imagem de compartilhar |
-| `node scripts/copiar-jogo.mjs <mopalu-sistema>` | Refaz a cópia do jogo da prova |
 
 Para os testes: `npm ci` e `npx playwright install chromium webkit`.
 
 ## Saiu uma versão nova do jogo
 
 1. Troque o arquivo em `baixar/` e o nome dele no `config.js`.
-2. Rode o `scripts/copiar-jogo.mjs`.
-3. Se mudou algum número (formas, ilhas, missões, lendas, móveis, moradores, idiomas), corrija os textos e a lista do `scripts/verificar.mjs`.
-4. Se mudou a arte ou alguma fala, refaça com os scripts de `scripts/arte/`, que rodam dentro de uma cópia do `mopalu-sistema`: `lacos.mjs` (com cada lista
+2. Se mudou algum número (formas, ilhas, missões, lendas, móveis, moradores, idiomas), corrija os textos e a lista do `scripts/verificar.mjs`.
+3. Se mudou a arte ou alguma fala, refaça com os scripts de `scripts/arte/`, que rodam dentro de uma cópia do `mopalu-sistema`: `lacos.mjs` (com cada lista
    `cenas-*.mjs`, pela variável `CENAS`), `folhas.mjs`, `montar.py` e `frases.mjs`.
 
 ## A página e as cenas 3D
 
 - Mexeu em `cenas/`? `npm ci` e `sh cenas/ferramentas/montar.sh` refazem o `assets/cenas.js`; o `verificar.mjs` acusa o pacote que não saiu do código daqui.
+- `cenas/entorno.js` é o mundo em volta: o chão lê o mapa do jogo (`entorno-mapa.png`, um ponto por quadro) e pinta com a arte dele (`entorno-chao.png`), nas 4 estações; as peças vêm do
+  `entorno.json`. Mudou o mapa do jogo? Numa cópia do `mopalu-sistema`: `node cenas/ferramentas/entorno.mjs <cópia> dados.json` e `python3 cenas/ferramentas/entorno.py dados.json assets/cenas`.
+- A montanha fica atrás da cidade, na ponta do teleférico, e as ilhas ficam mais perto que no jogo. O resto está onde o mapa diz.
 - Aparelho que não dá conta (abaixo de 20 quadros por segundo por uns 6 segundos, já na densidade mínima) volta sozinho para as imagens fixas.
 - Cada seção com `data-cena` (`topo`, `mergulho`, `cidade`, `dia`, `casa`, `mundo` e `fundezas`) é a janela de uma cena. O `<canvas id="palco">` fica preso atrás da página.
 - A página chama `MopaluCenas.iniciar({canvas, base})`. Quando o 3D põe a classe `cenas-vivas` no `<html>`, as imagens fixas (`.fixa`) somem sem mudar de lugar.
@@ -61,7 +60,7 @@ Para os testes: `npm ci` e `npx playwright install chromium webkit`.
 - Os botões acompanham o que a cena muda sozinha (evento `estado`): as ilhas passam e a neve traz o inverno. A última ilha é segredo: a legenda mostra `???`.
 - Enquanto o 3D não chega (`espera-3d`), a imagem fixa do dia não é baixada; sem 3D, ela volta quando a pessoa chega perto.
 - A página ouve `mopalu:cena` e `mopalu:lugar` (`{id, x, y}`), e escreve o nome do lugar no idioma dela.
-- `assets/fixas/<cena>-largo.webp` e `<cena>-alto.webp`, quando existem, tomam o lugar da imagem do topo, da cidade e do dia.
+- As imagens fixas saem de `node cenas/ferramentas/fixas.mjs`: `assets/fixas/<cena>-largo.webp` e `<cena>-alto.webp`, e o `aparelho.webp`, recortado, que no topo cabe inteiro embaixo do texto ou ao lado.
 
 ## Publicar e desfazer
 

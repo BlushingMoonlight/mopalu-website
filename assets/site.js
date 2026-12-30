@@ -2,12 +2,13 @@
 (() => {
   'use strict';
   const $ = (q, d = document) => d.querySelector(q), $$ = (q, d = document) => [...d.querySelectorAll(q)], doc = document.documentElement, raiz = doc.dataset.raiz;
-  const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches, android = /Android/i.test(navigator.userAgent), toque = matchMedia('(pointer:coarse)').matches && navigator.maxTouchPoints > 0;
+  const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches, android = /Android/i.test(navigator.userAgent), rolou = () => doc.classList.toggle('rolou', scrollY > 6);
   doc.classList.add('js', 'no-topo'); if (!quieto) doc.classList.add('anima');
-  if (android) doc.classList.add('android'); else if (toque) doc.classList.add('outros');
+  if (android) { doc.classList.add('android'); for (const a of $$('.vai-apk')) { a.href = a.dataset.apk; a.download = ''; } } // no Android, o botão já baixa
+  addEventListener('scroll', rolou, {passive: true}); rolou(); // a barra ganha fundo quando a página passa por baixo dela
   let parado = false;
 
-  // "Jogar agora" entra na barra quando o do topo sai da tela
+  // "Baixar" entra na barra quando o do topo sai da tela
   new IntersectionObserver(l => doc.classList.toggle('no-topo', l.at(-1).isIntersecting)).observe($('#botoes'));
 
   // o menu de idiomas fecha com um toque fora ou com Esc
@@ -20,7 +21,7 @@
   if (quer && quer !== aqui && !document.referrer.startsWith(location.origin)) {
     const dito = {en: ['This site also speaks English.', 'Read in English'], pt: ['Este site também fala português.', 'Ler em português'], es: ['Este sitio también habla español.', 'Leer en español'], fr: ['Ce site parle aussi français.', 'Lire en français'], de: ['Diese Seite spricht auch Deutsch.', 'Auf Deutsch lesen'], it: ['Questo sito parla anche italiano.', 'Leggi in italiano'], nl: ['Deze site spreekt ook Nederlands.', 'Lees in het Nederlands'], pl: ['Ta strona mówi też po polsku.', 'Czytaj po polsku']}[quer], s = $('#sugestao');
     $('p', s).textContent = dito[0]; $('a', s).textContent = dito[1]; $('a', s).href = $(`#lingua a[lang^="${quer}"]`).href; s.lang = quer; s.hidden = false;
-    const some = () => { s.hidden = true; removeEventListener('scroll', desceu); }, desceu = () => { if (scrollY > innerHeight * 1.2) some(); }; // não cobre os controles das cenas nem os do jogo
+    const some = () => { s.hidden = true; removeEventListener('scroll', desceu); }, desceu = () => { if (scrollY > innerHeight * 1.2) some(); }; // não cobre os controles das cenas
     $('button', s).onclick = some; addEventListener('scroll', desceu, {passive: true});
   }
 
@@ -114,15 +115,6 @@
   provador.addEventListener('change', pinta); addEventListener('resize', () => { if (chave) pinta(); });
   for (const b of $$('[data-forma]')) b.onclick = () => { const q = +b.dataset.forma; if (q) forma = (forma + q + 52) % 52; else { forma = Math.random() * 52 | 0; for (const n of ['cor', 'chapeu']) { const l = $$(`[name=${n}]`, provador); l[Math.random() * l.length | 0].checked = true; } } pinta(); };
   tela.addEventListener('click', ev => { const r = tela.getBoundingClientRect(), col = tela.width / 24, i = Math.floor((ev.clientX - r.left) / r.width * col) + Math.floor((ev.clientY - r.top) / r.height * tela.height / 28) * col; if (i < 52) { forma = i; pinta(); } });
-
-  // o jogo de verdade, num quadro, só depois do toque
-  const prova = $('#prova'), provar = $('#provar'), fecha = $('#fecha-prova'), espera = $('.carregando', prova), capa = $('.capa', prova); let quadroJogo = null;
-  provar.hidden = false;
-  provar.onclick = () => { provar.hidden = true; espera.hidden = false; quadroJogo = document.createElement('iframe'); quadroJogo.title = prova.dataset.titulo; quadroJogo.src = prova.dataset.src; const v = $('.visor', prova), k = Math.min(1, v.clientWidth / 366); if (k < 1) { quadroJogo.style.width = `${100 / k}%`; quadroJogo.style.height = `${100 / k}%`; quadroJogo.style.transform = `scale(${k})`; } /* o jogo precisa de 366 pontos de largura */ v.append(quadroJogo); quadroJogo.style.opacity = 0; fecha.hidden = false; };
-  addEventListener('message', ev => { if (ev.origin !== location.origin || ev.source !== quadroJogo?.contentWindow || ev.data !== 'mopalu:prova-pronta') return; quadroJogo.style.opacity = 1; capa.hidden = true; quadroJogo.focus({preventScroll: true}); });
-  const tira = foco => { if (!quadroJogo) return; quadroJogo.remove(); quadroJogo = null; capa.hidden = false; espera.hidden = true; provar.hidden = false; fecha.hidden = true; if (foco) provar.focus({preventScroll: true}); };
-  fecha.onclick = () => tira(true);
-  new IntersectionObserver(l => { if (!l.at(-1).isIntersecting) tira(false); }, {rootMargin: '700px'}).observe(prova);
 
   // o 3D entra por último, e só onde faz sentido
   if (doc.dataset.cenas && !quieto && !navigator.connection?.saveData) {

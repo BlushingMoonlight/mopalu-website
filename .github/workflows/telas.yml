@@ -5,7 +5,7 @@ name: Testar as telas
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
-    paths: ['modelo/**', 'idiomas/**', 'assets/**', 'cenas/**', 'prova/**', 'baixar/**', 'testes/**', 'scripts/*.mjs', 'config.js', 'package.json', 'package-lock.json', '.github/workflows/telas.yml']
+    paths: ['modelo/**', 'idiomas/**', 'assets/**', 'cenas/**', 'baixar/**', 'testes/**', 'scripts/*.mjs', 'config.js', 'package.json', 'package-lock.json', '.github/workflows/telas.yml']
   workflow_dispatch:
 
 permissions:

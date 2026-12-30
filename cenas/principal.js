@@ -15,6 +15,6 @@ async iniciar(o={}){if(S)return true;const cv=typeof o.canvas==='object'&&o.canv
  cenas=[cenaPraca(S.R),cenaCasa(S.R),cenaMundo(S.R),cenaFundezas(S.R)];for(const c of cenas)S.poe(c);M.cenas=cenas;M.S=S;
  return new Promise(ok=>{const f=ev=>{if(ev.detail.tipo!=='pronta')return;document.removeEventListener('mopalu:cena',f);requestAnimationFrame(()=>{doc.classList.remove('cenas-fixas');doc.classList.add('cenas-vivas');M.vivo=true;for(const g of guardados)M.controle(...g);guardados=[];avisa('viva');ok(true)})};document.addEventListener('mopalu:cena',f);S.e.pinta(60)})},
 controle(nome,valor){if(!S)return void guardados.push([nome,valor]);for(const c of cenas)if(c.controle){const f=()=>{c.controle(nome,valor,S.e);S.e.pinta(60)};if(c.pronta)f();else(c.fila??=[]).push(f)}},
-estado:()=>Object.assign({},...cenas.filter(c=>c.pronta).map(c=>c.estado?.())),pausar(){S?.pausa(true)},continuar(){S?.pausa(false)}};
+aparelho:()=>cenas[0]?.ap?.caixa(S.e),estado:()=>Object.assign({},...cenas.filter(c=>c.pronta).map(c=>c.estado?.())),pausar(){S?.pausa(true)},continuar(){S?.pausa(false)}};
 document.addEventListener('mopalu:cena',e=>{if(e.detail.tipo==='pronta')for(const c of cenas)if(c.pronta&&c.fila){const l=c.fila;c.fila=null;l.forEach(f=>f())}});
 document.dispatchEvent(new CustomEvent('mopalu:cena',{detail:{tipo:'carregada'}}));
