@@ -208,7 +208,7 @@ footer{background:var(--marinho);color:#fff;padding-block:72px 96px;position:rel
 @media(max-width:899px){.cenas-vivas #mergulho .texto{margin-inline:0}}
 @media(max-width:359px){h2{font-size:29px}.sem-android{padding:14px}.endereco{font-size:16px}.escolha .cores{gap:4px}}
 @media(max-width:339px){.caminhos .bt{padding:0 12px;font-size:16px}}
-@media(max-width:399px){.mesa{padding-inline:9px}.fases{column-gap:4px}.fases b{font-size:16px}#bicho{width:120px;height:140px}.fase{--e:.8}}
+@media(max-width:399px){.perdido .outra b{white-space:nowrap}.mesa{padding-inline:9px}.fases{column-gap:4px}.fases b{font-size:16px}#bicho{width:120px;height:140px}.fase{--e:.8}}
 @media(max-width:699px){.roda{height:340px}.p0{top:7%}.p2,.p3{top:53%}.escolha .cores{display:grid;grid-template-columns:repeat(5,auto);justify-content:start}.escolha .cores legend{grid-column:1/-1}}
 @media(max-height:700px) and (max-width:899px){#topo .texto{padding-top:72px}h1{font-size:32px}}
 
@@ -220,6 +220,8 @@ footer{background:var(--marinho);color:#fff;padding-block:72px 96px;position:rel
 @media(min-width:900px){.escolha .cores{display:grid;grid-template-columns:repeat(5,auto);justify-content:start}.escolha .cores legend{grid-column:1/-1}
  #mundo .mesa:has(.rola){width:max-content;max-width:calc(100% - 2*var(--lado))}
  .antes,#perguntas .largo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:clamp(24px,4vw,60px)}.antes{max-width:none}.antes>*,#perguntas .largo>*{grid-column:2}.antes>h3,#perguntas .largo>h2{grid-column:1}.antes>ol,.antes>h3{margin-top:0}#perguntas .largo>h2{grid-row:1/span 9}}
+
+@media(max-width:359px){.mesa{padding-inline:7px}.mesa .opcoes:not(.rola){gap:3px}.mesa .opcoes:not(.rola) label>span{padding:0 3px}}
 
 /* movimento: parado pelo botão, fora da tela, ou por escolha do aparelho */
 .js .laco:not(.vis) img,.js :is(.fase,.gente):not(.vis),.quieto :is(.laco img,.fase,.gente,.clima){animation-play-state:paused!important}
