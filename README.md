@@ -25,6 +25,7 @@ além do `config.js`. O jogo e o servidor ficam no `mopalu-sistema`.
 | `cenas/`, `assets/cenas*`, `assets/fixas/` | O 3D: o código, o pacote pronto e as imagens fixas de cada cena |
 | `baixar/` | O APK da versão atual, um só |
 | `scripts/`, `testes/` | O que monta, confere e testa |
+| `SECURITY.md` | Como avisar, em particular, de uma falha de segurança |
 
 ## Comandos
 
