@@ -20,9 +20,8 @@
   const aqui = doc.lang.slice(0, 2), quer = (navigator.languages || [navigator.language || '']).map(s => s.slice(0, 2).toLowerCase()).find(k => $(`#lingua a[lang^="${k}"]`));
   if (quer && quer !== aqui && !document.referrer.startsWith(location.origin)) {
     const dito = {en: ['This site also speaks English.', 'Read in English'], pt: ['Este site também fala português.', 'Ler em português'], es: ['Este sitio también habla español.', 'Leer en español'], fr: ['Ce site parle aussi français.', 'Lire en français'], de: ['Diese Seite spricht auch Deutsch.', 'Auf Deutsch lesen'], it: ['Questo sito parla anche italiano.', 'Leggi in italiano'], nl: ['Deze site spreekt ook Nederlands.', 'Lees in het Nederlands'], pl: ['Ta strona mówi też po polsku.', 'Czytaj po polsku']}[quer], s = $('#sugestao');
-    $('p', s).textContent = dito[0]; $('a', s).textContent = dito[1]; $('a', s).href = $(`#lingua a[lang^="${quer}"]`).href; s.lang = quer; s.hidden = false;
-    const some = () => { s.hidden = true; removeEventListener('scroll', desceu); }, desceu = () => { if (scrollY > innerHeight * 1.2) some(); }; // não cobre os controles das cenas
-    $('button', s).onclick = some; addEventListener('scroll', desceu, {passive: true});
+    $('p', s).textContent = dito[0]; $('a', s).textContent = dito[1]; $('a', s).href = $(`#lingua a[lang^="${quer}"]`).href; s.lang = quer; s.hidden = false; $('#topo').append(s); doc.classList.add('sugere'); // mora no topo: o aparelho encolhe para caber acima dela, e ela sobe com a página
+    $('button', s).onclick = () => { s.hidden = true; doc.classList.remove('sugere'); window.MopaluCenas?.S?.e.pinta(60); };
   }
 
   // os números dos moradores e o passo de cada um
@@ -76,7 +75,9 @@
     if (n === 'ilha') onde(v);
     manda(n, v);
   });
-  const NOMES = ['praia', 'montanha', 'leste', 'porto', 'coqueiros', 'vulcao', 'flores', 'gelada', 'piratas', 'estrelas'], onde = v => { const f = ilhas[NOMES.indexOf(v)]; $('.onde').textContent = f ? $('figcaption', f).lastChild.textContent : '???'; }, mostra = l => { const r = l.closest('.rola'); r.scrollTo({left: l.offsetLeft - (r.clientWidth - l.offsetWidth) / 2, behavior: 'smooth'}); }; /* a última ilha é segredo */ onde('praia');
+  const NOMES = ['praia', 'montanha', 'leste', 'porto', 'coqueiros', 'vulcao', 'flores', 'gelada', 'piratas', 'estrelas'], onde = v => { const f = ilhas[NOMES.indexOf(v)]; $('.onde').textContent = f ? $('figcaption', f).lastChild.textContent : '???'; }, rolaFim = r => r.classList.toggle('fim', r.scrollLeft + r.clientWidth > r.scrollWidth - 8), mostra = l => { const r = l.closest('.rola'); r.scrollTo({left: l.offsetLeft - (r.clientWidth - l.offsetWidth) / 2, behavior: 'smooth'}); }; /* a última ilha é segredo */ onde('praia');
+
+  { const r = $('.rola'), f = () => rolaFim(r); r.addEventListener('scroll', f, {passive: true}); new ResizeObserver(f).observe(r); } // a lista de ilhas esmaece na borda enquanto houver mais
 
   // os nomes dos lugares da cidade, quando o 3D diz onde a pessoa tocou
   const lugar = $('#lugar'), lugares = JSON.parse($('#cidade').dataset.lugares); let some = 0;

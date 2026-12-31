@@ -54,9 +54,9 @@ ${c.linguas.map(l => `<link rel="alternate" hreflang="${l.lang}" href="${c.site}
 <header id="barra">
  <a class="marca" href="#topo">Mopalu</a>
  <div class="acoes">
+  ${baixar('fixo')}
   <button id="pausa" class="bt redondo" aria-pressed="false" aria-label="${e(t.pausar)}" data-continuar="${e(t.continuar)}" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="p" fill="currentColor" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="c" fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
   <details id="lingua"><summary class="bt redondo" aria-label="${e(t.idioma)}: ${e(t.nome)}">${svg('mundo')}</summary><ul>${linguas}</ul></details>
-  ${baixar('fixo')}
  </div>
 </header>
 <main id="conteudo" tabindex="-1">
@@ -185,7 +185,7 @@ ${c.linguas.map(l => `<link rel="alternate" hreflang="${l.lang}" href="${c.site}
   <h2>${e(t.baixar_h)}</h2>
   <div class="caminhos">
    <div class="cartao app"><h3>${e(t.app_h)}</h3><p>${e(t.app_p)}</p><p><a class="bt principal" id="apk" href="${r}${c.apk.arquivo}" download>${svg('baixa')}<span>${e(t.baixar)}</span></a></p>
-    <div class="sem-android"><p><b>${e(t.so_android)}</b></p><p>${e(t.abrir_no)}</p><p class="endereco"><a href="${c.site}${c.pasta}">${e((c.site + c.pasta).replace('https://', ''))}</a></p></div>
+    <div class="sem-android"><p><b>${e(t.so_android)}</b></p><p>${e(t.abrir_no)}</p><p class="endereco"><a href="${c.site}${c.pasta}">${e((c.site + c.pasta).replace('https://', '')).replace(/\/(?=.)/g, '/<wbr>')}</a></p></div>
     <dl class="ficha"><div><dt>${e(t.app_ficha.versao)}</dt><dd>${c.apk.versao}</dd></div><div><dt>${e(t.app_ficha.tamanho)}</dt><dd>${c.apk.tamanho}</dd></div><div><dt>${e(t.app_ficha.android)}</dt><dd>${e(t.app_ficha.android_v)}</dd></div><div class="cod"><dt>${e(t.app_ficha.sha)}</dt><dd><code>${c.apk.sha.replace(/(.{8})/g, '$1<wbr>')}</code></dd></div></dl></div>
    ${tela('praca-outono', '', 'janela')}
   </div>
@@ -194,7 +194,7 @@ ${c.linguas.map(l => `<link rel="alternate" hreflang="${l.lang}" href="${c.site}
 </section>
 
 <section id="perguntas" class="cor-creme">
- <div class="largo estreito"><h2>${e(t.perguntas_h)}</h2>${t.perguntas.map(([a, b]) => `<details><summary>${e(a)}</summary><p>${e(b)}</p></details>`).join('')}</div>
+ <div class="largo"><h2>${e(t.perguntas_h)}</h2>${t.perguntas.map(([a, b]) => `<details><summary>${e(a)}</summary><p>${e(b)}</p></details>`).join('')}</div>
 </section>
 </main>
 
@@ -209,7 +209,7 @@ ${c.linguas.map(l => `<link rel="alternate" hreflang="${l.lang}" href="${c.site}
   <p class="miudo">© 2026 Mopalu. ${e(t.rodape_dir)}</p>
  </div>
 </footer>
-<div id="sugestao" role="region" hidden><p></p><a class="bt principal"></a><button class="bt redondo" aria-label="${e(t.fechar)}">${svg('x')}</button></div>
+<div id="sugestao" role="region" data-ocupa hidden><p></p><a class="bt principal"></a><button class="bt redondo" aria-label="${e(t.fechar)}">${svg('x')}</button></div>
 </body>
 </html>
 `;

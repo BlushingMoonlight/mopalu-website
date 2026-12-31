@@ -13,7 +13,7 @@ for f in sorted(glob.glob(TE+'/*.png')):
     if n.endswith('--cheio') or n in('casa-jogos','casa-montada','quarto'):continue
     a=Image.open(f).convert('RGB')
     grava(a.crop((0,18,160,176)) if n=='casa-comum' else a,'telas/'+n)
-for o,n in(('18-cobertura-noite','casa-montada'),('extras/cobertura-sala-de-jogos','casa-jogos')):
+for o,n in(('18-cobertura-noite','casa-montada'),):
     a=Image.open(f'{LV}/{o}.png').convert('RGB');grava(a.resize((160,176),0).crop((0,18,160,176)),'telas/'+n)
 for f in sorted(glob.glob(FO+'/*.png')):grava(Image.open(f).convert('RGBA'),os.path.basename(f)[:-4])
 # a parede das 52 formas, nas cores do jogo
