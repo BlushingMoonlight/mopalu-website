@@ -28,8 +28,8 @@ export function aplicativo() {
   return {arquivo: config.apk, versao, bytes: b.length, sha: createHash('sha256').update(b).digest('hex')};
 }
 
-// palavra de uma letra não fica sozinha no fim da linha: o espaço depois dela não quebra ("à noite", "w domu", "1 hora")
-const junta = v => typeof v === 'string' ? v.replace(/(?<=^|[\s(])([\p{L}\d]) (?=\S)/gu, '$1\u00a0') : Array.isArray(v) ? v.map(junta) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, junta(x)])) : v;
+// palavra de uma letra e número não ficam no fim da linha: o espaço depois deles não quebra ("à noite", "w domu", "1 hora")
+const junta = v => typeof v === 'string' ? v.replace(/(?<=^|[\s(])(\p{L}|\d+) (?=\S)/gu, '$1\u00a0') : Array.isArray(v) ? v.map(junta) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, junta(x)])) : v;
 
 export function montar() {
   fs.rmSync(SAIDA, {recursive: true, force: true}); fs.mkdirSync(SAIDA);

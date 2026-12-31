@@ -212,8 +212,10 @@ footer{background:var(--marinho);color:#fff;padding-block:72px 96px;position:rel
 @media(max-width:699px){.roda{height:340px}.p0{top:7%}.p2,.p3{top:53%}.escolha .cores{display:grid;grid-template-columns:repeat(5,auto);justify-content:start}.escolha .cores legend{grid-column:1/-1}}
 @media(max-height:700px) and (max-width:899px){#topo .texto{padding-top:72px}h1{font-size:32px}}
 
+/* em duas colunas, o terceiro cartão ocupa a linha inteira, em vez de sobrar sozinho */
+@media(min-width:458px) and (max-width:715px){.trio>:last-child{grid-column:1/-1}}
 /* o cartão curto não deixa palavra sozinha na última linha */
-[data-cena] .texto p,.cartao>p,.lead,.fases span,.paises li,.duas .texto p,p.meio,.feito,summary{text-wrap:balance}.antes li,.elos{text-wrap:pretty}
+[data-cena] .texto p,.cartao>p,.lead,.fases span,.paises li,.duas .texto p,p.meio,.lendas p,.feito,summary{text-wrap:balance}.antes li,.elos{text-wrap:pretty}
 .cores>label{flex:none}
 @media(min-width:900px){.escolha .cores{display:grid;grid-template-columns:repeat(5,auto);justify-content:start}.escolha .cores legend{grid-column:1/-1}
  #mundo .mesa:has(.rola){width:max-content;max-width:calc(100% - 2*var(--lado))}
