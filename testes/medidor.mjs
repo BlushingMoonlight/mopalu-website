@@ -9,7 +9,7 @@ function roda(qps, segundos, engasgos = [], lim = 1.25) {
 }
 export function testaMedidor() {
   assert.deepEqual(roda(60, 12), {lim: 2, caiu: null}, 'o celular bom sobe para a densidade 2');
-  for (const g of [[[500, 850]], [[300, 500], [900, 320]], [[2500, 600]], [[500, 850], [4000, 700]]]) assert.deepEqual(roda(60, 15, g), {lim: 2, caiu: null}, `um engasgo não embaça: ${JSON.stringify(g)}`);
+  for (const g of [[[60, 850]], [[60, 500], [600, 320]], [[2080, 850]], [[60, 850], [4000, 700]]]) assert.deepEqual(roda(60, 15, g), {lim: 2, caiu: null}, `um engasgo não embaça: ${JSON.stringify(g)}`);
   const f = roda(10, 20); assert.ok(f.caiu && f.caiu < 6000, `o fraco cai em menos de 6 s: ${f.caiu}`);
   assert.deepEqual(roda(22, 20), {lim: .75, caiu: null}, 'o mediano baixa a densidade e fica com o 3D');
 }
