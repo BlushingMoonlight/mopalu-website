@@ -5,7 +5,7 @@ export default {
   // as regras e a privacidade do jogo, que moram no servidor dele
   privacidade: 'https://mopalu-a07677-187-127-49-110.sslip.io/privacidade.html',
   // o aplicativo de Android, dentro deste repositório: é por ele que se joga
-  apk: 'baixar/Mopalu-1.4.0.apk',
+  apk: 'baixar/Mopalu-1.5.0.apk',
   // onde contar um defeito
   contato: 'https://github.com/BlushingMoonlight/mopalu-sistema/issues'
 };
