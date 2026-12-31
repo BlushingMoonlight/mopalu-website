@@ -132,7 +132,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 
 /* o mural */
 .mural{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;grid-auto-flow:dense;margin-top:36px}
-.mural p{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere;padding:10px 12px 13px;font-size:16.5px;line-height:1.2}.mural .g{grid-area:span 2/span 2}.mural .g p{font-size:19px}.mural .cartao{display:flex;flex-direction:column}
+.mural p{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:14 5 5;overflow-wrap:anywhere;padding:10px 12px 13px;font-size:16.5px;line-height:1.2}.mural .g{grid-area:span 2/span 2}.mural .g p{font-size:19px}.mural .cartao{display:flex;flex-direction:column}
 /* o quadro cobre o cartão sem esticar, seja qual for a altura da linha */
 .mural .laco{flex:1 0 auto;container-type:size}.mural .laco img{--h:max(100cqh,75cqw);height:var(--h);width:calc(var(--h)*16);margin-left:calc((100cqw - var(--h)*4/3)/2)}
 .cor-azul>.largo>.texto{color:#0d1740}

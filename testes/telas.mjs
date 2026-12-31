@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import * as pw from 'playwright';
 import {montar, LINGUAS} from '../scripts/montar.mjs';
 import {servir} from '../scripts/servir.mjs';
-montar();
+import {testaMedidor} from './medidor.mjs';
+montar(); testaMedidor();
 const s = await servir(), LARGURAS = [320, 360, 390, 768, 1024, 1280, 1440]; let falhas = 0;
 const falha = (onde, m) => { falhas++; console.error(`FALHOU ${onde}: ${m}`); };
 const rola = pg => pg.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += innerHeight * .9) { scrollTo(0, y); await new Promise(r => setTimeout(r, 25)); } scrollTo(0, 0); });
@@ -31,6 +32,8 @@ const medir = () => {
   for (const e of document.querySelectorAll('.bt,.opcoes label>span,summary,.elos a,#lingua a')) { if (!visivel(e)) continue; const r = e.getBoundingClientRect(); if (r.height < 43.5 || r.width < 43.5) l.push(`alvo pequeno (${Math.round(r.width)}x${Math.round(r.height)}): ${nome(e)}`); }
   for (const e of document.querySelectorAll('.bt>span,.opcoes label>span,.mesa label>span,#lingua a')) { if (!visivel(e)) continue; const rg = document.createRange(); rg.selectNodeContents(e); const y = new Set([...rg.getClientRects()].filter(r => r.width > 1).map(r => Math.round(r.top / 8))); if (y.size > 1) l.push(`botão em mais de uma linha: ${nome(e)}`); }
   for (const e of document.querySelectorAll('h1,h2,h3')) { if (!visivel(e)) continue; for (const n of e.childNodes) if (n.nodeType === 3) for (const m of n.data.matchAll(/[^\s-]+(?=\s|$)/g)) { const g = document.createRange(); g.setStart(n, m.index); g.setEnd(n, m.index + m[0].length); if (new Set([...g.getClientRects()].map(r => Math.round(r.top / 8))).size > 1) l.push(`palavra partida no título: ${m[0]} em ${nome(e)}`); } }
+  // nos cartões do mural, só parte a palavra que não cabe mesmo: a de 14 letras ou mais
+  for (const e of document.querySelectorAll('.mural p')) { const n = e.firstChild; for (const m of n.data.matchAll(/[\p{L}’]+/gu)) { if (m[0].length > 13) continue; const g = document.createRange(); g.setStart(n, m.index); g.setEnd(n, m.index + m[0].length); if (new Set([...g.getClientRects()].map(r => Math.round(r.top / 8))).size > 1) l.push(`palavra partida no cartão: ${m[0]} em ${nome(e)}`); } }
   const b = [...document.querySelectorAll('#barra>*,.acoes>*')].filter(visivel).map(e => [e, e.getBoundingClientRect()]).filter(([e]) => !e.matches('.acoes')); for (const [e, r] of b) for (const [f, q] of b) if (e !== f && r.left < q.right - 1 && q.left < r.right - 1) l.push(`a barra se atropela: ${nome(e)} com ${nome(f)}`);
   return [...new Set(l)];
 };

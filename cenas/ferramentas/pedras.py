@@ -1,12 +1,25 @@
-"""Dá contorno de pedra às duas pedras da praia (a das poças e a do farol), que no mapa são retângulos lisos: muda o relevo no praia.json e o desenho no
-ilha-praia.png. Rode depois do montar.py, uma vez só. Uso: python3 cenas/ferramentas/pedras.py assets/cenas"""
+"""Dá contorno de pedra às pedras da praia (a das poças e a do farol) e ao costão, que no mapa são retângulos lisos: muda o relevo no praia.json, o desenho no
+ilha-praia.png e, para a vista da cidade, os quadros do entorno-mapa.png. Rode depois do montar.py e do entorno.py; a parte já feita ele pula. Uso: python3 cenas/ferramentas/pedras.py assets/cenas"""
 import json,math,sys
 from PIL import Image
 B=sys.argv[1];D=json.load(open(f'{B}/praia.json'));l=D['ilhas']['praia'];w,q=l['w'],list(l['q']);im=Image.open(f'{B}/ilha-praia.png').convert('RGB');P=16
 # canto [x, y] e o contorno, um quadro por letra
 PEDRAS=[(1,13,['...###...','.######..','.########','#########','########.','.######..']),(34,11,['...####..','..######.','.#######.','.########','#########','#########','.########','.#######.','..######.','...####..'])]
 sorte=lambda a,b=0:(lambda s:s-math.floor(s))(math.sin(a*12.9898+b*78.233)*43758.5453)
-if '9;' in l['q'] and q[14*w+2]!=';':sys.exit('já está feito')
+# o mapa em volta da cidade: as mesmas duas pedras, 45 quadros mais para baixo, e o costão
+m=Image.open(f'{B}/entorno-mapa.png');mp=m.load();v=mp[46,50]
+if mp[44,43]!=v:print('entorno-mapa.png: já está feito')
+else:
+    LE=[46,45,44,44,43,43,44,45,45,44,44,44,43,43,44,44,45,44,44,44,43,43,44,44,43,43,44,45]
+    LD=[47,48,49,49,48,48,49,50,50,49,48,48,49,49,48,47,47,48,49,50,50,49,48,49,50,50,49,47]
+    pedra={(x0+i,y0+45+j) for x0,y0,s in PEDRAS for j,z in enumerate(s) for i,c in enumerate(z) if c=='#'}|{(x,42+j) for j in range(28) for x in range(LE[j],LD[j]+1)}
+    era={(x,y) for y in range(40,72) for x in range(52) if mp[x,y]==v};novo={}
+    for x,y in era-pedra:
+        novo[x,y]=mp[min((a for a in range(60) if (a,y) not in era|pedra and not 30<=a<=33),key=lambda a:(abs(a-x),a)),y]
+    for p in pedra:mp[p]=v
+    for p,c in novo.items():mp[p]=c
+    m.save(f'{B}/entorno-mapa.png',optimize=True)
+if q[14*w+2]!=';':sys.exit('praia: já está feita')
 px=im.load();velho={(x,y) for y in range(l['h']) for x in range(w) if q[y*w+x]==';'}
 novo={(x0+i,y0+j) for x0,y0,m in PEDRAS for j,s in enumerate(m) for i,c in enumerate(s) if c=='#'}
 for x,y in sorted(velho-novo):  # onde a pedra saiu, volta o chão do vizinho mais perto na mesma linha

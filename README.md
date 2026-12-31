@@ -33,6 +33,7 @@ além do `config.js`. O jogo e o servidor ficam no `mopalu-sistema`.
 | `node scripts/montar.mjs` | Monta o site em `_site/` |
 | `node scripts/servir.mjs 8080` | Serve o `_site/` como o GitHub Pages |
 | `node scripts/verificar.mjs` | A conferência leve: links, idiomas, números, nomes proibidos, nada de fora e pesos |
+| `node testes/medidor.mjs` | O medidor de velocidade do 3D, sem navegador (o `telas.mjs` também o roda) |
 | `node testes/telas.mjs` | Os testes de tela, no Chromium e no WebKit, nos 8 idiomas, de 320 a 1440 |
 | `node testes/fotos.mjs <pasta> en,pt 390x844,1280x800` | Fotografa cada seção |
 | `node testes/cartao.mjs` | Refaz a imagem de compartilhar |
@@ -51,9 +52,9 @@ Para os testes: `npm ci` e `npx playwright install chromium webkit`.
 - Mexeu em `cenas/`? `npm ci` e `sh cenas/ferramentas/montar.sh` refazem o `assets/cenas.js`; o `verificar.mjs` acusa o pacote que não saiu do código daqui.
 - `cenas/entorno.js` é o mundo em volta: o chão lê o mapa do jogo (`entorno-mapa.png`, um ponto por quadro) e pinta com a arte dele (`entorno-chao.png`), nas 4 estações; as peças vêm do
   `entorno.json`. Mudou o mapa do jogo? Numa cópia do `mopalu-sistema`: `node cenas/ferramentas/entorno.mjs <cópia> dados.json` e `python3 cenas/ferramentas/entorno.py dados.json assets/cenas`.
-- As duas pedras da praia ganham contorno e blocos com `python3 cenas/ferramentas/pedras.py assets/cenas`, uma vez, depois de refazer o `ilha-praia.png` com o `montar.py`.
+- As pedras da praia, do farol e do costão ganham contorno e blocos com `python3 cenas/ferramentas/pedras.py assets/cenas`, depois de refazer o `ilha-praia.png` ou o `entorno-mapa.png`.
 - A montanha fica atrás da cidade, na ponta do teleférico, e as ilhas ficam mais perto que no jogo. O resto está onde o mapa diz.
-- Aparelho que não dá conta (abaixo de 20 quadros por segundo por 3 segundos, já na densidade mínima, aonde chega em 1 a 4 segundos) volta sozinho para as imagens fixas.
+- O `cenas/medidor.js` decide a densidade do desenho. Aparelho que não dá conta (abaixo de 20 quadros por segundo por 3 segundos, já na densidade mínima, aonde chega em 1 a 4 segundos) volta sozinho para as imagens fixas.
 - Cada seção com `data-cena` (`topo`, `mergulho`, `cidade`, `dia`, `casa`, `mundo` e `fundezas`) é a janela de uma cena. O `<canvas id="palco">` fica preso atrás da página.
 - A página chama `MopaluCenas.iniciar({canvas, base})`. Quando o 3D põe a classe `cenas-vivas` no `<html>`, as imagens fixas (`.fixa`) somem sem mudar de lugar.
 - Os controles são HTML (`data-controle`) e chegam por `MopaluCenas.controle(nome, valor)`: `hora` (6 a 22), `tempo` (`sol`, `chuva`, `neve`, `bravo`), `estacao`
