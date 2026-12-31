@@ -1,5 +1,9 @@
 node_modules
 _site
+dist/
+build/
+.vscode/
+*.pyc
 *.log
 .DS_Store
 .env
