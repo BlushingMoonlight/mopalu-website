@@ -1,11 +1,10 @@
 // Os testes de tela. Nos dois navegadores, nos 8 idiomas e em 7 larguras: nada sobra para o lado, nada cortado, botão em uma linha só, alvo de toque de 44 px,
-// texto que se lê e nenhum pedido para fora. Depois, uma vez por navegador, o que se mexe. Uso: node testes/telas.mjs   (SO=chromium ou SO=webkit para um só; CASO="parte do nome" para um caso)
+// texto que se lê e nenhum pedido para fora. Depois, uma vez por navegador, o que se mexe. Uso: node scripts/testes/pagina_telas.mjs   (SO=chromium ou SO=webkit para um só; CASO="parte do nome" para um caso)
 import assert from 'node:assert/strict';
 import * as pw from 'playwright';
-import {montar, LINGUAS} from '../scripts/montar.mjs';
-import {servir} from '../scripts/servir.mjs';
-import {testaMedidor} from './medidor.mjs';
-montar(); testaMedidor();
+import {montar, LINGUAS} from '../montar/montar.mjs';
+import {servir} from './apoio/servir.mjs';
+montar();
 const s = await servir(), LARGURAS = [320, 360, 390, 768, 1024, 1280, 1440]; let falhas = 0;
 const falha = (onde, m) => { falhas++; console.error(`FALHOU ${onde}: ${m}`); };
 const rola = pg => pg.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += innerHeight * .9) { scrollTo(0, y); await new Promise(r => setTimeout(r, 25)); } scrollTo(0, 0); });

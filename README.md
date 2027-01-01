@@ -6,7 +6,7 @@ além do `config.js`. O jogo e o servidor ficam no `mopalu-sistema`.
 
 ## Como funciona
 
-- **HTML estático.** O `scripts/montar.mjs` junta o modelo (`modelo/pagina.mjs`) e os textos (`idiomas/*.json`) e escreve o site em `_site/`, que não entra no repositório: a publicação monta de novo.
+- **HTML estático.** O `scripts/montar/montar.mjs` junta o modelo (`modelo/pagina.mjs`) e os textos (`idiomas/*.json`) e escreve o site em `_site/`, que não entra no repositório: a publicação monta de novo.
 - **Nada de fora:** sem cookie, sem contador, sem letra nem script de outro lugar. A política de segurança (CSP) está em cada página, por meta.
 - **Sem JavaScript, a página continua inteira.** Com ele, entram os desfiles, o provador e o 3D.
 - **O 3D entra por último** e só em aparelho que dá conta. Sem ele, ou com "reduzir movimento", ficam as imagens fixas.
@@ -22,35 +22,41 @@ além do `config.js`. O jogo e o servidor ficam no `mopalu-sistema`.
 | `assets/site.css`, `assets/site.js` | O visual e o que se mexe |
 | `assets/arte/` | A arte tirada do jogo: `lacos/` (tiras de 12 ou 14 quadros), `telas/`, os moradores, as formas e a vitrine |
 | `assets/fontes/`, `assets/marca/` | As letras (licença OFL, junto), o ícone e o cartão de compartilhar |
-| `cenas/`, `assets/cenas*`, `assets/fixas/` | O 3D: o código, o pacote pronto e as imagens fixas de cada cena |
+| `cenas/`, `assets/cenas*`, `assets/fixas/` | O 3D: o código (as ferramentas dele moram junto, em `cenas/ferramentas/`), o pacote pronto e as imagens fixas de cada cena |
 | `baixar/` | O APK da versão atual, um só |
-| `scripts/`, `testes/` | O que monta, confere e testa |
+| `scripts/montar/` | O que monta o site, e a impressão digital do código das cenas |
+| `scripts/conferir/` | A conferência leve, o SEO e o que roda todos os testes |
+| `scripts/testes/` | Os testes, um por arquivo; o que eles têm em comum, em `apoio/` |
+| `scripts/fotos/` | O que gera imagem: as seções, o cartão de compartilhar e, em `arte/`, a arte tirada do jogo |
+| `scripts/dados/` | O que um script gera e outro lê: a referência do SEO |
 | `SECURITY.md` | Como avisar, em particular, de uma falha de segurança |
 
 ## Comandos
 
 | Comando | O que faz |
 | --- | --- |
-| `node scripts/montar.mjs` | Monta o site em `_site/` |
-| `node scripts/servir.mjs 8080` | Serve o `_site/` como o GitHub Pages |
-| `node scripts/verificar.mjs` | A conferência leve: links, idiomas, números, nomes proibidos, nada de fora e pesos |
-| `node testes/medidor.mjs` | O medidor de velocidade do 3D, sem navegador (o `telas.mjs` também o roda) |
-| `node testes/telas.mjs` | Os testes de tela, no Chromium e no WebKit, nos 8 idiomas, de 320 a 1440 |
-| `node testes/fotos.mjs <pasta> en,pt 390x844,1280x800` | Fotografa cada seção |
-| `node testes/cartao.mjs` | Refaz a imagem de compartilhar |
+| `node scripts/montar/montar.mjs` | Monta o site em `_site/` |
+| `node scripts/testes/apoio/servir.mjs 8080` | Serve o `_site/` como o GitHub Pages |
+| `node scripts/conferir/verificar_site.mjs` | A conferência leve: links, idiomas, números, nomes proibidos, nada de fora, pesos e SEO |
+| `node scripts/conferir/seo.mjs` | Só o SEO. Mudou de propósito um título, uma descrição ou um endereço: `--gravar`, no mesmo PR |
+| `node scripts/conferir/testes_tela.mjs` | Todos os testes, um por vez |
+| `node scripts/testes/cenas_medidor.mjs` | O medidor de velocidade do 3D, sem navegador |
+| `node scripts/testes/pagina_telas.mjs` | Os testes de tela, no Chromium e no WebKit, nos 8 idiomas, de 320 a 1440 |
+| `node scripts/fotos/secoes.mjs <pasta> en,pt 390x844,1280x800` | Fotografa cada seção |
+| `node scripts/fotos/cartao.mjs` | Refaz a imagem de compartilhar |
 
 Para os testes: `npm ci` e `npx playwright install chromium webkit`.
 
 ## Saiu uma versão nova do jogo
 
 1. Troque o arquivo em `baixar/` e o nome dele no `config.js`.
-2. Se mudou algum número (formas, ilhas, missões, lendas, móveis, moradores, idiomas), corrija os textos e a lista do `scripts/verificar.mjs`.
-3. Se mudou a arte ou alguma fala, refaça com os scripts de `scripts/arte/`, que rodam dentro de uma cópia do `mopalu-sistema`: `lacos.mjs` (com cada lista
+2. Se mudou algum número (formas, ilhas, missões, lendas, móveis, moradores, idiomas), corrija os textos e a lista do `scripts/conferir/verificar_site.mjs`.
+3. Se mudou a arte ou alguma fala, refaça com os scripts de `scripts/fotos/arte/`, que rodam dentro de uma cópia do `mopalu-sistema`: `lacos.mjs` (com cada lista
    `cenas-*.mjs`, pela variável `CENAS`), `folhas.mjs`, `montar.py` e `frases.mjs`.
 
 ## A página e as cenas 3D
 
-- Mexeu em `cenas/`? `npm ci` e `sh cenas/ferramentas/montar.sh` refazem o `assets/cenas.js`; o `verificar.mjs` acusa o pacote que não saiu do código daqui.
+- Mexeu em `cenas/`? `npm ci` e `sh cenas/ferramentas/montar.sh` refazem o `assets/cenas.js`; o `verificar_site.mjs` acusa o pacote que não saiu do código daqui.
 - `cenas/entorno.js` é o mundo em volta: o chão lê o mapa do jogo (`entorno-mapa.png`, um ponto por quadro) e pinta com a arte dele (`entorno-chao.png`), nas 4 estações; as peças vêm do
   `entorno.json`. Mudou o mapa do jogo? Numa cópia do `mopalu-sistema`: `node cenas/ferramentas/entorno.mjs <cópia> dados.json` e `python3 cenas/ferramentas/entorno.py dados.json assets/cenas`.
 - As pedras da praia, do farol e do costão ganham contorno e blocos com `python3 cenas/ferramentas/pedras.py assets/cenas`, depois de refazer o `ilha-praia.png` ou o `entorno-mapa.png`.

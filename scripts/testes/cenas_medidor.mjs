@@ -1,6 +1,6 @@
 // O medidor de velocidade do 3D, sem navegador: engasgo de carga não embaça o celular bom, e o aparelho fraco cai logo para as imagens fixas.
 import assert from 'node:assert/strict';
-import {medidor} from '../cenas/medidor.js';
+import {medidor} from '../../cenas/medidor.js';
 /** Roda "segundos" de quadros a "qps" por segundo, com os engasgos [quando, duração] em ms, e devolve a densidade final e quando caiu. */
 function roda(qps, segundos, engasgos = [], lim = 1.25) {
   let caiu = null, t = 1; const m = medidor({lim, vale: () => true, muda: l => { lim = l; }, cai: () => { caiu ??= t; }}), l = [...engasgos];

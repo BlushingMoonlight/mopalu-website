@@ -1,5 +1,5 @@
-// Refaz as imagens fixas (assets/fixas/) a partir das próprias cenas. Antes: montar.sh e "node scripts/montar.mjs". Uso: node cenas/ferramentas/fixas.mjs [cena,cena]
-import fs from 'node:fs';import {chromium} from 'playwright';import {servir} from '../../scripts/servir.mjs';
+// Refaz as imagens fixas (assets/fixas/) a partir das próprias cenas. Antes: montar.sh e "node scripts/montar/montar.mjs". Uso: node cenas/ferramentas/fixas.mjs [cena,cena]
+import fs from 'node:fs';import {chromium} from 'playwright';import {servir} from '../../scripts/testes/apoio/servir.mjs';
 const PLANO={topo:[0,1500],mergulho:[.6,4000],cidade:[0,6000],dia:[0,6000,'hora',20.4],casa:[0,9500],mundo:[0,8000,'ilha','vulcao'],fundezas:[0,5000]},so=process.argv[2]?.split(','),raiz=new URL('../../assets/fixas/',import.meta.url);
 const s=await servir(),nav=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});fs.mkdirSync(raiz,{recursive:true});
 for(const[nome,w,h,d]of[['alto',390,844,1.5],['largo',1280,800,1]]){const pg=await(await nav.newContext({bypassCSP:true,viewport:{width:w,height:h},deviceScaleFactor:d})).newPage();await pg.addInitScript(()=>{window.__foto=1});await pg.goto(s.url);await pg.waitForFunction(()=>window.MopaluCenas?.vivo,null,{timeout:60000});

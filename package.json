@@ -9,10 +9,10 @@
     "node": ">=22"
   },
   "scripts": {
-    "montar": "node scripts/montar.mjs",
-    "verificar": "node scripts/verificar.mjs",
-    "servir": "node scripts/servir.mjs 8080",
-    "teste": "node testes/telas.mjs"
+    "montar": "node scripts/montar/montar.mjs",
+    "verificar": "node scripts/conferir/verificar_site.mjs",
+    "servir": "node scripts/testes/apoio/servir.mjs 8080",
+    "teste": "node scripts/conferir/testes_tela.mjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

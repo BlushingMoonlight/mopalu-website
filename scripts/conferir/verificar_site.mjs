@@ -1,12 +1,13 @@
 // A conferência leve, em todo PR. Monta o site e confere: os idiomas com as mesmas chaves, os links, nada de fora, nada em linha, os nomes proibidos, o nome
-// do dono, os números que podem aparecer, os endereços só no config.js, os pesos e as metas de cada página. Uso: node scripts/verificar.mjs
+// do dono, os números que podem aparecer, os endereços só no config.js, os pesos e as metas de cada página. Uso: node scripts/conferir/verificar_site.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {gzipSync} from 'node:zlib';
-import config from '../config.js';
-import {digital} from './cenas.mjs';
-import {montar, LINGUAS, RAIZ, SAIDA} from './montar.mjs';
+import config from '../../config.js';
+import {digital} from '../montar/cenas.mjs';
+import {montar, LINGUAS, RAIZ, SAIDA} from '../montar/montar.mjs';
+import {conferirSeo} from './seo.mjs';
 const erros = [], ler = f => fs.readFileSync(path.join(RAIZ, f), 'utf8'), no = f => fs.readFileSync(path.join(SAIDA, f), 'utf8');
 
 // 1. Os idiomas: as mesmas chaves, na mesma ordem, nada vazio, e nenhum texto esquecido em inglês.
@@ -65,5 +66,7 @@ for (const f of arquivos) {
 }
 // 6. O pacote do 3D saiu do código de cenas/ que está aqui.
 if (!ler('assets/cenas.js').trimEnd().endsWith(`//# cenas ${digital()}`)) erros.push('assets/cenas.js: não é o do código de cenas/: rode o cenas/ferramentas/montar.sh');
+// 7. O que a busca e a prévia de compartilhamento leem não mudou sem querer.
+erros.push(...conferirSeo());
 if (erros.length) { console.error(`${erros.length} problema(s):\n- ${[...new Set(erros)].join('\n- ')}`); process.exit(1); }
 console.log(`Tudo certo: ${linguas.length} idiomas com ${base.length} textos cada, ${arquivos.length} arquivos no repositório.`);

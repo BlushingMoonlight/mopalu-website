@@ -1,4 +1,4 @@
-// O único lugar com endereços. Mudou aqui, muda no site inteiro: o scripts/montar.mjs põe estes valores em todas as páginas.
+// O único lugar com endereços. Mudou aqui, muda no site inteiro: o scripts/montar/montar.mjs põe estes valores em todas as páginas.
 export default {
   // onde o site mora, com a barra no fim
   site: 'https://blushingmoonlight.github.io/mopalu-website/',

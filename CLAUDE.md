@@ -13,7 +13,7 @@ Este repositório segue o documento **Padrões da operação** (Google Docs do d
 - **Uma lista só:** tudo o que falta, de todos os projetos (inclusive o que o dono faz à mão), mora só no documento **Lista de tarefas** (Google Docs do dono); nenhum arquivo nem Issue guarda pendência, só detalhe e histórico. Só o orquestrador escreve nela. A sessão que não abre o Drive não escreve em lista nenhuma: termina o resultado com "O que o dono faz à mão" (só o obrigatório, passo a passo) e com o que ficou pendente, e o orquestrador passa para a lista.
 - **GitHub Actions econômico:** todo workflow de PR com `concurrency` e `cancel-in-progress` (a publicação e a cópia não cancelam), `timeout-minutes`, `paths` nos testes pesados (os de tela só quando mexe em tela; PR só de `docs/` roda só a conferência leve), o leve antes do pesado, cache, só `ubuntu-latest` e rotina agendada no mínimo necessário. Numa pilha de PRs, o teste pesado roda só no topo (base `main`, fora de rascunho).
 - **Começo, meio e fim:** todo prompt diz quando está pronto; chegou lá, pare e responda. Achado miúdo (frase velha, contagem, comentário, teste pequeno) se corrige no próprio PR ou é descartado; só vai para as Pendências do PR, e daí para a Lista de tarefas, o que importa: defeito de verdade, cliente, dinheiro, segurança, dado de terceiro, lei ou decisão do dono. Nada novo começa enquanto a lista tiver item aberto desses, fora cliente, dinheiro ou pedido do dono por nome. No máximo 3 itens por prompt e teto duro de 1 hora: perto disso, abra o PR com o que está pronto, liste o que faltou e pare; uma rodada de revisor por PR e só os testes do que mudou; o cliente esperando vem antes da melhoria; abra o PR e pare, sem esperar a CI longa.
-- **Recurso compartilhado: pare e pergunte.** A VPS da Hostinger e o Dokploy são de todos os projetos; dentro deles, cada projeto tem o seu n8n, banco e Evolution, sem nada dividido entre projetos (um projeto só fala com outro pela API dele). A "Central RXSync" é o painel admin do RXSync e **fica**.
+- **Recurso compartilhado: pare e pergunte.** Qualquer coisa que não seja só deste site (servidor, automações, banco, formulários que chamam o sistema) é transversal; confira no repositório do sistema (o `-sistema`) antes de mexer.
 <!-- bloco-padroes v17 — fim -->
 
 ## Específico deste site
@@ -21,15 +21,25 @@ Este repositório segue o documento **Padrões da operação** (Google Docs do d
 Leia o [`README.md`](README.md): as pastas, os comandos e o contrato com as cenas 3D.
 
 - **Público e sem nome:** nada de nome do dono, telefone, e-mail, token, senha nem chave, também em commit. Para fora, é "uma pessoa só, no Brasil".
-- **Obra original:** nenhum nome, desenho ou texto de marca de terceiro, nem para comparar, nem de aparelho (só "Android", que é o do aplicativo). O `scripts/verificar.mjs` barra os da lista.
-- **Só a verdade:** os números são os do código do jogo (a lista está no `verificar.mjs`). Nunca prometa morar na cobertura, praça cheia, conversa livre, online para menor de 13,
+- **Obra original:** nenhum nome, desenho ou texto de marca de terceiro, nem para comparar, nem de aparelho (só "Android", que é o do aplicativo). O `scripts/conferir/verificar_site.mjs` barra os da lista.
+- **Só a verdade:** os números são os do código do jogo (a lista está no `verificar_site.mjs`). Nunca prometa morar na cobertura, praça cheia, conversa livre, online para menor de 13,
   loja de aplicativos nem versão para outro sistema que não o Android. Sem depoimento nem número de jogadores. A ajuda da IA é dita às claras.
 - **Endereço só no `config.js`:** o do servidor do jogo só aparece no link das regras e da privacidade, a exceção à regra do servidor.
 - **Nada de fora, nada guardado:** sem cookie, contador, som automático, letra ou script de outro lugar. Se um dia entrar algo assim, a frase de privacidade do rodapé muda no mesmo PR.
 - **Texto novo** entra nos 8 arquivos de `idiomas/`, na mesma chave. Botão em uma linha só, nos 8 idiomas, em 320 pontos.
-- **Ninguém joga sem baixar:** nada de jogo no navegador, nem prova, nem quadro, nem link para jogar (o `verificar.mjs` confere).
+- **Ninguém joga sem baixar:** nada de jogo no navegador, nem prova, nem quadro, nem link para jogar (o `verificar_site.mjs` confere).
 - **Um botão principal:** "Baixar". No Android baixa o APK direto; nos outros aparelhos leva à seção de baixar, que diz que é só para Android. Nunca mandar desligar proteção do celular.
 - **O mundo não acaba na cidade:** nenhuma cena mostra só um quadrado solto. O que há em volta é o mapa do próprio jogo, e nada do que ele não tem.
 - **Caminho sempre relativo**; só a 404, o mapa do site e as metas usam o endereço inteiro, tirado do `config.js`.
 - **Movimento:** tudo para fora da tela, pelo botão de pausa e com "reduzir movimento".
-- Antes do push: `npm ci`, `node scripts/verificar.mjs` e, se mexeu na página, `node testes/telas.mjs`.
+
+## Organização do repositório
+
+- Scripts, cada um na pasta do que faz: `scripts/montar/`, `conferir/`, `testes/`, `fotos/` e `dados/`. Todo `.mjs` de `scripts/testes/` é um teste; o que eles têm em comum vai em
+  `scripts/testes/apoio/`. O nome do teste é `{página ou parte}_{o que confere}`, sem sigla nem código. As ferramentas do 3D moram com ele, em `cenas/ferramentas/`.
+- O mapa é o `README.md`: arquivo ou pasta nova entra nele no mesmo PR.
+- Arquivo montado nunca se edita à mão (`_site/`, `assets/cenas.js`): mude a fonte e monte de novo.
+- O endereço publicado nunca muda.
+- O protótipo (`_pranchetas/`) sai do repositório no PR em que o código dele sai.
+- Antes do push: `npm ci`, `node scripts/conferir/verificar_site.mjs` (roda também o `seo.mjs`) e, se mexeu na página, `node scripts/conferir/testes_tela.mjs`. Mudou de propósito o que o SEO
+  guarda: `node scripts/conferir/seo.mjs --gravar` no mesmo PR, dito no resumo.
