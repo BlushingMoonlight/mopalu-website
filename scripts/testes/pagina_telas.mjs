@@ -96,6 +96,10 @@ for (const motor of ['chromium', 'webkit']) {
     await pg.waitForFunction(() => document.documentElement.classList.contains('cenas-vivas'), null, {timeout: 60000});
     for (const [width, height] of TOPO) { await pg.setViewportSize({width, height}); for (const id in textos) { const d = await pg.evaluate(async h => { document.querySelector('#topo .texto').innerHTML = h; MopaluCenas.S.e.sec.topo.c = null; MopaluCenas.S.e.pinta(60); const q = __cenas.quadros; while (__cenas.quadros < q + 3) await new Promise(r => setTimeout(r, 30)); return MopaluCenas.aparelho(); }, textos[id]); for (const m of await batem(pg, d)) falha(`3D ${id} ${width}x${height}`, m); } }
   }, {com3d: true, foto: true});
+  if (motor === 'chromium') await caso('no topo, o aparelho já nasce embaixo do texto, sem escorregar', async ({pg}) => {
+    await pg.addInitScript(() => document.addEventListener('mopalu:cena', ev => { if (ev.detail.tipo !== 'viva') return; const q = __cenas.quadros, f = () => __cenas.quadros < q + 2 ? setTimeout(f, 5) : window.__nasceu = MopaluCenas.aparelho(); f(); }));
+    await pg.goto(s.url + 'pt/'); await pg.waitForFunction(() => window.__nasceu, null, {timeout: 60000}); for (const m of await batem(pg, await pg.evaluate(() => window.__nasceu))) falha('3D ao nascer', m);
+  }, {com3d: true, foto: true});
   await caso('a página perdida mostra o caminho de volta em qualquer profundidade', async ({pg, erros}) => { await pg.goto(s.url + 'nada/aqui/dentro'); assert.ok(await pg.locator('h1').isVisible()); assert.equal(erros.length, 1); erros.length = 0; await pg.locator('.principal').click(); await pg.waitForURL(s.url); });
   console.log(`${motor}: ${Math.round((Date.now() - t0) / 1000)} s`); await nav.close();
 }

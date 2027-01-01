@@ -11,6 +11,8 @@ const mede=()=>{const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(devicePixelR
 /* a rolagem da página é a do aparelho; só a cena a segue com um pouco de maciez */
 /* o que sobra livre na seção entre o texto e os controles, para a cena se encaixar ali (só em pé): c = quanto o centro desce, f = a altura livre */
 let relogio=0;const espaco=()=>{const pe=e.W/e.H<1.1||!e.larg;for(const s of secs){let y0=0,y1=Math.min(1,s.h/e.vh);if(pe&&s.h<e.vh*1.45){const T=s.el.getBoundingClientRect().top;for(const q of s.el.querySelectorAll('.texto,.mesa,[data-ocupa]')){const r=q.getBoundingClientRect();if(!r.height||r.bottom-T>e.vh*1.45)continue;const a=(r.top-T)/e.vh,b=(r.bottom-T)/e.vh;if(q.matches('.texto'))y0=Math.max(y0,b);else y1=Math.min(y1,a)}if(y1-y0<.28){const m=(y0+y1)/2;y0=m-.14;y1=m+.14}}else y0=0,y1=1;const c=(y0+y1)/2-.5,f=y1-y0;s.c=s.c==null?c:s.c+(c-s.c)*.15;s.f=s.f==null?f:s.f+(f-s.f)*.15;if(Math.abs(c-s.c)<.002)s.c=c}};
+/* o texto mudou de lugar de uma vez: a cena vai direto ao espaço novo, sem escorregar por cima dele */
+e.reencaixa=()=>{for(const s of secs)s.c=s.f=null;e.pinta(3)};
 /* desloca o desenho para o centro do espaço livre */
 e.encaixa=(cam,c)=>{const y=Math.round(c*e.vh+(e.vh-e.H)/2);cam.setViewOffset(e.W,e.H,0,-y,e.W,e.H)};
 const lugar=()=>{if(sujo>30||++relogio%6===0||secs[0]?.c==null)espaco();const d=quieto?0:suave-scrollY;for(const s of secs){const r=s.el.getBoundingClientRect();s.top=r.top;s.h=r.height;const t=r.top-d,v=e.vh;s.l=s.h>v*1.2?clamp(-t/(s.h-v)):clamp((v-t)/(v+s.h));s.curta=s.h<=v*1.45;const meio=t<v*.35&&t+s.h>v*.65;s.visto=meio?(s.visto||0)+e.dt:t>v||t+s.h<0?0:s.visto||0;s.m=clamp((v*.6-t)/Math.max(1,s.h-v*.4))}};
