@@ -1,7 +1,7 @@
-// Fotografa cada seção. Uso: node testes/fotos.mjs <pasta> [idiomas] [tamanhos] [3d] [seções]   (idiomas e tamanhos separados por vírgula)
+// Fotografa cada seção. Uso: node scripts/fotos/secoes.mjs <pasta> [idiomas] [tamanhos] [3d] [seções]   (idiomas e tamanhos separados por vírgula)
 import fs from 'node:fs';
 import {chromium} from 'playwright';
-import {servir} from '../scripts/servir.mjs';
+import {servir} from '../testes/apoio/servir.mjs';
 const [,, pasta, ids = 'en', tams = '390x844,1280x800', modo = '', so = ''] = process.argv, s = await servir(); fs.mkdirSync(pasta, {recursive: true});
 const nav = await chromium.launch({args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
 for (const t of tams.split(',')) for (const id of ids.split(',')) {

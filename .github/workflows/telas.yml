@@ -5,7 +5,7 @@ name: Testar as telas
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
-    paths: ['modelo/**', 'idiomas/**', 'assets/**', 'cenas/**', 'baixar/**', 'testes/**', 'scripts/*.mjs', 'config.js', 'package.json', 'package-lock.json', '.github/workflows/telas.yml']
+    paths: ['modelo/**', 'idiomas/**', 'assets/**', 'cenas/**', 'baixar/**', 'scripts/**', 'config.js', 'package.json', 'package-lock.json', '.github/workflows/telas.yml']
   workflow_dispatch:
 
 permissions:
@@ -29,7 +29,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --ignore-scripts
-      - run: node scripts/verificar.mjs
+      - run: node scripts/conferir/verificar_site.mjs
       - run: sh cenas/ferramentas/montar.sh && git diff --exit-code assets/cenas.js # o pacote do 3D sai igual do código
       # A chave é a versão do Playwright. Guarda logo depois de instalar: a rodada que falha já deixa os navegadores prontos para a próxima.
       - id: pw
@@ -45,4 +45,4 @@ jobs:
         with:
           path: ~/.cache/ms-playwright
           key: navegadores-${{ runner.os }}-${{ steps.pw.outputs.versao }}
-      - run: node testes/telas.mjs
+      - run: node scripts/conferir/testes_tela.mjs

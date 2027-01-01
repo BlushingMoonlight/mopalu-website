@@ -1,12 +1,12 @@
 // Monta o site em _site/: uma página por idioma, a partir do modelo/pagina.mjs e dos idiomas/*.json, mais o mapa do site, a 404 e as licenças.
-// Uso: node scripts/montar.mjs
+// Uso: node scripts/montar/montar.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {inflateRawSync} from 'node:zlib';
-import config from '../config.js';
-import {pagina, perdido} from '../modelo/pagina.mjs';
-export const RAIZ = path.resolve(import.meta.dirname, '..'), SAIDA = path.join(RAIZ, '_site');
+import config from '../../config.js';
+import {pagina, perdido} from '../../modelo/pagina.mjs';
+export const RAIZ = path.resolve(import.meta.dirname, '../..'), SAIDA = path.join(RAIZ, '_site');
 export const LINGUAS = [['en', 'en', 'en_US'], ['pt', 'pt-BR', 'pt_BR'], ['es', 'es', 'es_ES'], ['fr', 'fr', 'fr_FR'], ['de', 'de', 'de_DE'], ['it', 'it', 'it_IT'], ['nl', 'nl', 'nl_NL'], ['pl', 'pl', 'pl_PL']];
 // Nada em linha, nada de fora e nenhum quadro.
 const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'";
