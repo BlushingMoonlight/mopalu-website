@@ -1,9 +1,9 @@
 // As folhas de bichinhos, moradores e ícones do site, e as frases do jogo nos 8 idiomas. Roda dentro de uma cópia do repositório do jogo.
-import fs from 'node:fs';import {ligar,navegador} from './testes/apoio.mjs';
+import fs from 'node:fs';import {navegador} from './testes/apoio.mjs';import {servirJogo} from './testes/arquivos.mjs';
 const OUT=process.env.OUT;fs.mkdirSync(OUT,{recursive:true});
-const s=await ligar(),nav=await navegador(false),ctx=await nav.newContext({viewport:{width:412,height:870},locale:'pt-BR',bypassCSP:true}),pg=await ctx.newPage();
+const s=await servirJogo(),nav=await navegador(false),ctx=await nav.newContext({viewport:{width:412,height:870},locale:'pt-BR',bypassCSP:true}),pg=await ctx.newPage();
 await pg.goto(s.url+'/#lab');await pg.waitForFunction(()=>window.__mopalu);
-await pg.evaluate(()=>{MopaluLang.set('pt');[...document.querySelectorAll('#cast button')].find(b=>b.textContent==='Astro').click();const D=__mopalu;D.bulk(false);D.PZ.lab.h=14});
+await pg.evaluate(()=>{MopaluLang.set('pt');[...document.querySelectorAll('#cast button')].find(b=>b.textContent==='Astro').click();const D=__mopalu,S=D.S;S.P.name='NINO';S.owner='LIA';S.pts=3480;S.t=Date.UTC(2027,3,14,14);D.bulk(false);D.PZ.lab.h=14});
 await pg.click('#out');await pg.waitForFunction(()=>__mopalu.ui.mode==='praca');await pg.waitForTimeout(800);
 const r=await pg.evaluate(RES=>{const P=__mopalu.PZ,T=P.T,A=MopaluArt,M=P.MAIS,tela=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},ids=Object.keys(A.C),out={};
  const W=24,H=28,poe=(g,id,ex,q,cor,roupa,x,y)=>{g.drawImage(T.sprite(id,ex,q,0,cor),x+3,y+H-19);if(roupa)M.dress(g,id,x+4,y+H-18,roupa)};
