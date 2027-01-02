@@ -20,7 +20,7 @@ export default [
 ['bebe-estrela',async({P,w})=>{P.VIDA.casar({f:'n2',n:'CLARA',luck:3,ad:'normal'});await w(10.5)},{seg:.2,c:[16,40,128,96]}],
 ['familia',async({P,w,A,leva,S,T})=>{P.VIDA.casar({f:'n2',n:'CLARA',luck:3,ad:'normal'});await w(10.5);A();T.shut();T.scene=null;leva(18,27);if(!S.fam)throw Error('sem fam')},{cada:nav,dt:.1}],
 ['caranguejos',async({leva,L})=>{leva(17,59);}],
-['gatos',async({leva,P,T,z,S})=>{S.fam=null;leva(24,28);z.bic=1;}],
+['gatos',async({leva,P,z,S,w})=>{S.fam=null;leva(11,39);const d=Math.floor(S.t/864e5);z.bichos.forEach(b=>b.fo=b.ca=d);z.sai=1;P.setPad([1,0]);await w(1.2);P.setPad(null)}],
 ['farol',async({leva,L})=>{L.h=18.3;leva(37,60)}],
 ['t-bar',async({P,w})=>{P.EMP.comeca(P.EMP.EM.find(e=>e.id==='bar'),()=>0);await w(6)},{c:[16,30,128,96]}],
 ['t-peixe',async({P,w})=>{P.EMP.comeca(P.EMP.EM.find(e=>e.id==='peixe'),()=>0);await w(6)},{c:[16,30,128,96]}],

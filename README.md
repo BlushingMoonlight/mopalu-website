@@ -52,7 +52,8 @@ Para os testes: `npm ci` e `npx playwright install chromium webkit`.
 1. Troque o arquivo em `baixar/` e o nome dele no `config.js`.
 2. Se mudou algum número (formas, ilhas, missões, lendas, móveis, moradores, idiomas), corrija os textos e a lista do `scripts/conferir/verificar_site.mjs`.
 3. Se mudou a arte ou alguma fala, refaça com os scripts de `scripts/fotos/arte/`, que rodam dentro de uma cópia do `mopalu-sistema`: `lacos.mjs` (com cada lista
-   `cenas-*.mjs`, pela variável `CENAS`), `folhas.mjs`, `montar.py` e `frases.mjs`.
+   `cenas-*.mjs`, pela variável `CENAS`, e a saída em `OUT`), `folhas.mjs`, `montar.py` e `frases.mjs`. Confira as imagens uma a uma: as cenas usam nomes de
+   dentro do jogo, que mudam com ele.
 
 ## A página e as cenas 3D
 
